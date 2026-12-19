@@ -3,7 +3,7 @@
 > 本文件回答两个问题：**superpowers 的每个 skill 去哪了？**、**conductor 的流程靠哪些能力跑起来？**
 > 来源：obra/superpowers（15 个 skill）+ 本地压缩重制版（5 份 reference）。
 > 整合原则：不是把 skill 文件塞进项目，而是把每个 skill **内化为 conductor 的具名工程能力**，
-> 挂进 14 场景的具体阶段。能力是 conductor 流程里的节点，有名字、有输入输出契约、有详情文件。
+> 挂进 15 场景的具体阶段。能力是 conductor 流程里的节点，有名字、有输入输出契约、有详情文件。
 
 ## 0. 核心理念（4 条，贯穿所有能力）
 
@@ -18,27 +18,27 @@
 
 | # | superpowers skill | 去向 | conductor 能力名 | 挂载场景 / 阶段 | 详情文件 |
 |---|---|---|---|---|---|
-| 1 | brainstorming | ✅ 整合 | `brainstorm` | 场景 1/2/3/4/5 的 S2 | ../../../conductor-brainstorm/references/brainstorm-method.md |
-| 2 | writing-plans | ✅ 独立成器官 | `conductor-plan` | 任何需要执行图的场景（通用+开发） | ../../../conductor-plan/SKILL.md |
+| 1 | brainstorming | ✅ 整合 | `brainstorm` | 场景 1/2/3/4/5 的 S2 | ../../organs/conductor-brainstorm/references/brainstorm-method.md |
+| 2 | writing-plans | ✅ 独立成器官 | `conductor-plan` | 任何需要执行图的场景（通用+开发） | ../../organs/conductor-plan/ORGAN.md |
 | 3 | （隔离工作区类上游 skill） | ❌ 不采用 | — | 直接在当前工作区小步提交；隔离带来的目录/环境成本高于收益（2026-11-21 决策） | — |
-| 4 | subagent-driven-development | ✅ 独立成器官 | `conductor-subagent` | **任何适用多代理的场景**按判据条件触发（改码 S3、批量调研/分析/文档/审查，不限于改码） | ../../../conductor-subagent/SKILL.md + ../../../conductor-subagent/references/dispatch.md |
+| 4 | subagent-driven-development | ✅ 独立成器官 | `conductor-subagent` | **任何适用多代理的场景**按判据条件触发（改码 S3、批量调研/分析/文档/审查，不限于改码） | ../../organs/conductor-subagent/ORGAN.md + ../../organs/conductor-subagent/references/dispatch.md |
 | 5 | executing-plans | ✅ 整合 | `execute`（分批模式） | 场景 4/5 S3 备选（需人在场） | —（一句话方法：分批执行 + 人工检查点，每批结束停下向用户汇报再继续） |
-| 6 | test-driven-development | ✅ 整合 | `tdd` | 场景 4/5/6/7/8/13 的 S3 | ../../../conductor-tdd/references/engineering-tdd.md |
-| 7 | requesting-code-review | ✅ 整合 | `review` | 所有改码场景（每任务间 + S5） | ../../../conductor-review/references/engineering-code-review.md |
-| 8 | receiving-code-review | ✅ 整合 | `receive-review` | 横切：收到反馈时 | ../../../conductor-review/references/engineering-code-review.md |
+| 6 | test-driven-development | ✅ 整合 | `tdd` | 场景 4/5/6/7/8/13 的 S3 | ../../organs/conductor-tdd/references/engineering-tdd.md |
+| 7 | requesting-code-review | ✅ 整合 | `review` | 所有改码场景（每任务间 + S5） | ../../organs/conductor-review/references/engineering-code-review.md |
+| 8 | receiving-code-review | ✅ 整合 | `receive-review` | 横切：收到反馈时 | ../../organs/conductor-review/references/engineering-code-review.md |
 | 9 | （分支收尾类上游 skill） | ❌ 不采用 | — | 交付由 review 门禁 + 用户决策收口，不做分支菜单/清理流程（2026-11-21 决策） | — |
-| 10 | systematic-debugging | ✅ 整合 | `debug` | 场景 8；场景 6 接线失败时 | ../../../conductor-debug/references/engineering-debugging.md |
-| 11 | verification-before-completion | ✅ 整合 | `verify` | 场景 12 门禁 + 所有改码场景收尾 | ../../../conductor-tdd/scripts/verify.py（shim `scripts/verify.py`）+ 本表 verify 契约行 |
+| 10 | systematic-debugging | ✅ 整合 | `debug` | 场景 8；场景 6 接线失败时 | ../../organs/conductor-debug/references/engineering-debugging.md |
+| 11 | verification-before-completion | ✅ 整合 | `verify` | 场景 12 门禁 + 所有改码场景收尾 | ../../organs/conductor-tdd/scripts/verify.py（shim `scripts/verify.py`）+ 本表 verify 契约行 |
 | 12 | using-superpowers | ❌ 舍弃 | — | 它是 superpowers 的入口/触发说明；conductor 自己就是入口，不需要 | — |
 | 13 | diagnosing-superpowers | ❌ 舍弃 | — | superpowers 自检工具，诊断"superpowers 是否装好"；与 conductor 无关 | — |
 | 14 | writing-skills | ❌ 舍弃 | — | "怎么写 skill"元能力，非开发流程；造 skill 用 skill-creator 即可 | — |
-| 15 | dispatching-parallel-agents | ♻️ 并入 | `conductor-subagent` + 路由并行算子 | 独立任务派发归 conductor-subagent；场景链并行归 routing 并行算子 | ../../../conductor-subagent/references/dispatch.md |
+| 15 | dispatching-parallel-agents | ♻️ 并入 | `conductor-subagent` + 路由并行算子 | 独立任务派发归 conductor-subagent；场景链并行归 routing 并行算子 | ../../organs/conductor-subagent/references/dispatch.md |
 
 **结论**：10 个整合为具名能力（其中 subagent-driven 独立成器官），1 个并入已有机制，4 个舍弃或不采用——没有遗漏，也没有无理由丢弃。
 
 ## 2. 具名工程能力契约（conductor 流程的节点）
 
-这些能力是 conductor 场景链里真正被调用的节点。每个都有输入/输出契约——场景衔接时按契约传递，与 `../../../conductor/references/01-routing/scenarios.md` 的场景 I/O 契约表同构。
+这些能力是 conductor 场景链里真正被调用的节点。每个都有输入/输出契约——场景衔接时按契约传递，与 `../01-routing/scenarios.md` 的场景 I/O 契约表同构。
 
 | 能力名 | 一句话职责 | 输入契约 | 输出契约 | 入口阶段 |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@
 
 ## 3. 能力编排规则
 
-1. **场景即能力链**：每个场景在 `../../../conductor/references/01-routing/scenarios.md` 里写成 `能力A → 能力B → ...`，能力名必须在本表可查。
+1. **场景即能力链**：每个场景在 `../01-routing/scenarios.md` 里写成 `能力A → 能力B → ...`，能力名必须在本表可查。
 2. **契约传递**：前一能力的输出契约必须满足后一能力的输入契约；不满足则停下问用户（与 routing 的 I/O 校验同构）。
 3. **按需裁剪**：只读/文档/验证路径的场景只调用子集（如场景 9/10 不调用 `tdd`/`review` 的改码变体）。
 4. **方法已内化**：grill-design / code-quality-review / handoff 等方法已并入器官，graphify / ponytail 等已废弃，

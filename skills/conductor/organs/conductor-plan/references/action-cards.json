@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "doc": "动作卡映射：原子动作 id → 执行该步真正要读的文档切片（file + lines）。plan_run.py next 输出 action_card 时查本表，AI 只读切片不读整份 ORGAN.md/方法文档。行号是 §锚点，文档改动后需同步本表；--verify 可校验行号仍落在标题区间内。",
+  "base": "conductor/organs",
+  "cards": {
+    "brainstorm/S2-investigate": {
+      "read": [
+        {
+          "file": "conductor-brainstorm/references/brainstorm-method.md",
+          "lines": "8-32",
+          "why": "开口前先调查 + 第一消息 + 反偷懒拷问维度"
+        }
+      ],
+      "brief": "先调查再开口，列目录/读文档/看报错；拷问一次问清整个 frontier"
+    },
+    "brainstorm/S2-clarify": {
+      "read": [
+        {
+          "file": "conductor-brainstorm/references/brainstorm-method.md",
+          "lines": "14-41",
+          "why": "一次消息规则 + 播放回述 + 两条红旗 + 拷问维度"
+        }
+      ],
+      "brief": "≤5 项未决一次问清，给 2-3 候选，回述意图请用户确认"
+    },
+    "brainstorm/S2-coverage": {
+      "read": [
+        {
+          "file": "conductor-brainstorm/references/coverage-matrix-template.md",
+          "lines": "1-30",
+          "why": "覆盖矩阵模板 + 模式切换红队说明"
+        }
+      ],
+      "brief": "抄用户原话建四列覆盖矩阵，红队复审后跑 coverage_check"
+    },
+    "brainstorm/S2-contract": {
+      "read": [
+        {
+          "file": "conductor-brainstorm/references/change-contract-template.md",
+          "lines": "1-44",
+          "why": "六段契约模板与填写口径"
+        },
+        {
+          "file": "conductor-brainstorm/references/spec-method.md",
+          "lines": "1-52",
+          "why": "抽取/删除推导/merge/验收注入"
+        }
+      ],
+      "brief": "抽六段契约落 .conductor/contracts/，Acceptance 灌入台账"
+    },
+    "brainstorm/S2-contract-gate": {
+      "read": [
+        {
+          "file": "conductor-brainstorm/references/spec-method.md",
+          "lines": "51-54",
+          "why": "门禁边界"
+        }
+      ],
+      "brief": "契约未生成或 contract_check 非 0 不进 S3"
+    },
+    "tdd/RED": {
+      "read": [
+        {
+          "file": "conductor-tdd/references/engineering-tdd.md",
+          "lines": "14-26",
+          "why": "Verify RED 强制步骤"
+        }
+      ],
+      "brief": "写最小失败测试跑出红，确认失败原因是缺目标行为"
+    },
+    "tdd/GREEN": {
+      "read": [
+        {
+          "file": "conductor-tdd/references/engineering-tdd.md",
+          "lines": "27-38",
+          "why": "Verify GREEN 强制步骤"
+        }
+      ],
+      "brief": "写最小实现让测试过，跑全量相关测试"
+    },
+    "tdd/REFACTOR": {
+      "read": [
+        {
+          "file": "conductor-tdd/references/engineering-tdd.md",
+          "lines": "7-13",
+          "why": "循环步骤"
+        }
+      ],
+      "brief": "保持绿的前提改善结构，不改行为"
+    },
+    "tdd/EVIDENCE": {
+      "read": [
+        {
+          "file": "conductor-tdd/references/engineering-tdd.md",
+          "lines": "39-66",
+          "why": "铁律 + 五借口 + 红旗清单"
+        }
+      ],
+      "brief": "S4 证据门禁：只认 verify.py，裸跑测试框架不算"
+    },
+    "impact/SCAN": {
+      "read": [
+        {
+          "file": "conductor-impact/references/architecture-contracts.md",
+          "lines": "7-30",
+          "why": "接线审计四问 + 断点模式清单"
+        }
+      ],
+      "brief": "跑影响面扫描拿直接引用者清单（文件:行号）"
+    },
+    "impact/CHAIN": {
+      "read": [
+        {
+          "file": "conductor-impact/references/architecture-contracts.md",
+          "lines": "31-45",
+          "why": "分层契约 + 完成纪律"
+        }
+      ],
+      "brief": "每个引用者推到二阶三阶直至收敛，每阶标依据"
+    },
+    "impact/LEDGER": {
+      "read": [
+        {
+          "file": "conductor-ledger/references/commitment-ledger.md",
+          "lines": "39-67",
+          "why": "台账采集与逐条勾销"
+        }
+      ],
+      "brief": "影响面输出灌入承诺台账，后续逐条勾销"
+    },
+    "debug/LOCATE": {
+      "read": [
+        {
+          "file": "conductor-debug/references/engineering-debugging.md",
+          "lines": "7-24",
+          "why": "4 阶段 + 最小复现构造"
+        }
+      ],
+      "brief": "定位现象、收集证据，不急着猜原因"
+    },
+    "debug/ROOTCAUSE": {
+      "read": [
+        {
+          "file": "conductor-debug/references/engineering-debugging.md",
+          "lines": "25-36",
+          "why": "完成前验证 + 纪律"
+        }
+      ],
+      "brief": "现象≠原因，逐层问为什么，最小复现验证假设"
+    },
+    "review/DISPATCH": {
+      "read": [
+        {
+          "file": "conductor-review/references/independent-review.md",
+          "lines": "24-45",
+          "why": "执行方式(独立性硬要求) + 通过标准"
+        }
+      ],
+      "brief": "派全新上下文子代理做独立 review，红队找反例"
+    },
+    "review/GATE": {
+      "read": [
+        {
+          "file": "conductor-review/references/independent-review.md",
+          "lines": "46-61",
+          "why": "机器强制 + 通过判定"
+        }
+      ],
+      "brief": "Blocker=0 才放行，否则返修重派"
+    },
+    "git/STAGE": {
+      "read": [
+        {
+          "file": "conductor-git/references/git-commit-rules.md",
+          "lines": "44-84",
+          "why": "暂存纪律(最高优先级) + 红线 + 检查清单"
+        }
+      ],
+      "brief": "只暂存本任务精确文件，禁 git add -A"
+    },
+    "git/COMMIT": {
+      "read": [
+        {
+          "file": "conductor-git/references/git-commit-rules.md",
+          "lines": "18-43",
+          "why": "commit message 格式"
+        }
+      ],
+      "brief": "type(scope): 中文简述，body 说为什么，hooks 失败修根因"
+    },
+    "ledger/INIT": {
+      "read": [
+        {
+          "file": "conductor-ledger/references/commitment-ledger.md",
+          "lines": "8-38",
+          "why": "为什么全场景 + 五类根因三道防线"
+        }
+      ],
+      "brief": "采集隐含清单建台账，无重复 id"
+    },
+    "ledger/CHECK": {
+      "read": [
+        {
+          "file": "conductor-ledger/references/commitment-ledger.md",
+          "lines": "67-82",
+          "why": "S4/S5 闸门零未勾销"
+        }
+      ],
+      "brief": "台账零未勾销，verified 挂 evidence，skipped 填 reason"
+    },
+    "memory/LOCATE": {
+      "read": [
+        {
+          "file": "conductor-memory/references/overview.md",
+          "lines": "15-22",
+          "why": "overview 纪律硬规则"
+        }
+      ],
+      "brief": "跑 overview_path.py，同会话 append，路径只认返回值"
+    },
+    "memory/RECORD": {
+      "read": [
+        {
+          "file": "conductor-memory/references/overview.md",
+          "lines": "23-70",
+          "why": "主文件模板 + 详情模板 + 记什么不记什么"
+        }
+      ],
+      "brief": "只记有后续影响的内容，L0≤8 行，详情进 .details.md"
+    },
+    "memory/DISTILL": {
+      "read": [
+        {
+          "file": "conductor-memory/references/learning-method.md",
+          "lines": "1-33",
+          "why": "抽什么/去重/回写/门禁边界"
+        }
+      ],
+      "brief": "从 overview 抽有后续影响的条目，默认 dry-run 人工确认"
+    },
+    "subagent/DISPATCH": {
+      "read": [
+        {
+          "file": "conductor-subagent/references/dispatch.md",
+          "lines": "6-65",
+          "why": "brief 模板 + 注入最小集 + 防污染 + 复核"
+        }
+      ],
+      "brief": "每任务派全新上下文子代理，brief 自包含产出/输入/完成标准"
+    },
+    "sync/VERIFY": {
+      "read": [
+        {
+          "file": "conductor-sync/references/install-verify.md",
+          "lines": "22-33",
+          "why": "三道完整性测试说明"
+        }
+      ],
+      "brief": "同步后跑三套完整性测试，全绿才算健康"
+    }
+  }
+}

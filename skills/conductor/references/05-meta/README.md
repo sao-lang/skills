@@ -1,18 +1,20 @@
 # conductor references 索引
 
-> conductor 本体只保留 8 份机体级文档；方法文档已拆到同级 `conductor-*` 器官目录。
-> 完整器官 I/O 与加载映射见 `../01-routing/organ-registry.md`（本机体唯一的器官总线）。
+> conductor 单技能包只保留少量机体级文档；方法文档已收进 `../../organs/conductor-*/ORGAN.md`（内部器官，不单独安装）。
+> 器官名字→文档索引见 `../organs/INDEX.md`；完整 I/O 与加载映射见 `../01-routing/organ-registry.md`。
 
 ## 机体保留文档（按需读）
 
 | 文件 | 何时读 | 职责 |
 |---|---|---|
-| `../01-routing/organ-registry.md` | S1（必读） | 13 器官清单、阶段调用、筛选结果、状态纪律、测试入口 |
+| `../03-gates/hard-gates.md` | S5 收尾前（改码/交付类必读） | 完整硬门禁逐条清单与证据口径真相源（从 SKILL.md 迁出，降触发期 token） |
+| `../organs/INDEX.md` | 单点触发/S1 | 11 个内部器官的名字→`ORGAN.md`→触发词索引 |
+| `../01-routing/organ-registry.md` | S1（必读） | 11 器官清单、阶段调用、筛选结果、状态纪律、测试入口 |
 | `../01-routing/skill-matrix.md` | 需查阶段加载/安装时 | 阶段→器官调用表 + 脚本归属总表；外部 skill 已全部处理 |
 | `../02-engineering/engineering-catalog.md` | 想知道能力去向时 | 原 superpowers 能力现在归哪个器官 |
-| `../../conductor-review/references/source-purity.md` | S3/S4（改码必触发） | fake 实现/动态类型/意图空白门禁（原 04-guards，已迁 review 器官） |
-| `../../conductor-git/references/git-commit-rules.md` | S3 绿后 / S5 提交前 | commit 时机、message、暂存纪律 |
-| `../../conductor-git/references/release-checklist.md` | 场景 12 / 发版 | 版本、CHANGELOG、tag、回滚（原 04-guards，已迁 git 器官） |
+| `../../organs/conductor-review/references/source-purity.md` | S3/S4（改码必触发） | fake 实现/动态类型/意图空白门禁（原 04-guards，已迁 review 器官） |
+| `../../organs/conductor-git/references/git-commit-rules.md` | S3 绿后 / S5 提交前 | commit 时机、message、暂存纪律 |
+| `../../organs/conductor-git/references/release-checklist.md` | 场景 12 / 发版 | 版本、CHANGELOG、tag、回滚（原 04-guards，已迁 git 器官） |
 | `README.md`（本文件） | 维护 skill 时 | 机体文档索引 |
 | `roadmap.md` | 想知道某能力为何这样设计 | 激活记录与决策 |
 

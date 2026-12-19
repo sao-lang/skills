@@ -1,4 +1,4 @@
-# 十四场景详细流程
+# 十五场景详细流程
 
 > 每场景 = 一段"主控归属 + 加载项 + 禁止项 + 下一步"的明确指令。S0 建/续 overview（同会话追加、新会话才建，见 overview.md）、S5 收尾对所有场景通用。
 > **主控统一为 conductor**：每场景写成一条**器官链**（如 `conductor-brainstorm`→`conductor-tdd`→`conductor-review`）；旧称 `brainstorm/tdd/review` 是器官的简写，映射见 `organ-registry.md`。
@@ -11,15 +11,15 @@
 
 凡有代码改动的场景（1/4/5/6/7/8/13），standard/full 档由 **器官 `conductor-review` 派全新上下文子代理**跑 `code-quality-review`；lite 档走轻量复核（见 `cost-tiers.md`）
 （七维+接线四问，重点查功能遗漏/断点），Blocker 清零才准交付；执行者 S4 自查不可替代。
-只读(9/10)、纯文档(2/3/11)不触发；**lite 档例外**：不派子代理，写 overview 的「轻量复核（lite）」章节（三问+证据）并跑 `review_gate.py --overview <path> --lite`。**规则全文**见 `../../conductor-review/references/independent-review.md`。
+只读(9/10/15)、纯文档(2/3/11)不触发；**lite 档例外**：不派子代理，写 overview 的「轻量复核（lite）」章节（三问+证据）并跑 `review_gate.py --overview <path> --lite`。**规则全文**见 `../../organs/conductor-review/references/independent-review.md`。
 **机器校验**：`review_gate.py --overview <path>` 核对 overview 的「独立 review 结果」章节+Blocker 清零+review 证据（内嵌报告章节有分级/证据，或外部报告文件存在）；
 退出码非 0 禁止收尾；非触发场景用 `--waived` 显式豁免；lite 用 `--lite`（与 `--waived` 互斥）。
 
 ## 通用前置（所有场景必做）
 
-1. 依赖预检：`python ../../conductor/scripts/preflight.py --project-root .`，缺失项先解决或登记例外。
-2. 定位 overview：跑 `../../conductor-memory/scripts/overview_path.py --project-root . --topic "<主题>"`，按返回 path/action 建或续（会话指针 `.conductor-session.json` 锚定，同会话归同一文件；换任务加 `--new-session`）。详见 `../../conductor-memory/references/overview.md`。
-2b. 环境探测（lite 跳过；standard 只在有真实环境依赖信号时跑；full 必跑）：跑 `../../conductor/scripts/env_probe.py --project-root .`，把真实环境需求/可用性（docker、集成测试目录、依赖信号）写入 overview 环境节。**依赖真实环境的功能必须留在计划内**（见 `architecture-contracts.md` §4.5），不许因当前无环境预先砍掉。
+1. 依赖预检：`python ../../scripts/preflight.py --project-root .`，缺失项先解决或登记例外。
+2. 定位 overview：跑 `../../organs/conductor-memory/scripts/overview_path.py --project-root . --topic "<主题>"`，按返回 path/action 建或续（会话指针 `.conductor/session.json` 锚定，同会话归同一文件；换任务加 `--new-session`）。详见 `../../organs/conductor-memory/references/overview.md`。
+2b. 环境探测（lite 跳过；standard 只在有真实环境依赖信号时跑；full 必跑）：跑 `../../scripts/env_probe.py --project-root .`，把真实环境需求/可用性（docker、集成测试目录、依赖信号）写入 overview 环境节。**依赖真实环境的功能必须留在计划内**（见 `architecture-contracts.md` §4.5），不许因当前无环境预先砍掉。
 3. 读上次 overview L1 交接（lite 跳过，除非续接且 L0 信息不足）：定位未完成项与下一步。
 4. 路由声明：向用户说清"场景 / 加载 skill / 禁止项 / 下一站"（见 routing.md §4.5）。
 5. **场景链**（多动作）：按链声明每段场景+路径+闸门，逐段执行。前段产出写入 overview、后段先读；
@@ -31,7 +31,7 @@
    防膨胀：只卡 S0/S4/S5 三个出口，不插到每一步。
 6. **样例补全识别**：用户举例（比如/例如/参考X那样/改这里）时按 `examples-to-spec.md` 判断是否启用——
    启用则在声明中说明，设计/实现阶段按四步法补全"样例之外覆盖"，补全项分类确认后再落地。
-7. **规格固化与沉淀回写**（standard/full；lite 须在"省掉"声明）：S2 确认后由 `conductor-brainstorm` 生成/更新六段 `change-contract.md`，`contract_check.py` 退出 0 且 Acceptance 灌入台账后才进 S3；S5 review gate 与台账收口后由 `conductor-memory` 沉淀，默认 dry-run，人工确认后再回写，禁止自动污染 skill。
+7. **规格固化与沉淀回写**（standard/full；lite 须在"省掉"声明）：S2 确认后由 `conductor-brainstorm` 生成/更新六段 change-contract（**落 `.conductor/contracts/YYYY-MM-DD/<hash>-<slug>.contract.md`，禁止放项目根目录**），`contract_check.py` 退出 0 且 Acceptance 灌入台账后才进 S3；S5 review gate 与台账收口后由 `conductor-memory` 沉淀，默认 dry-run，人工确认后再回写，禁止自动污染 skill。
 
 ## 场景 I/O 契约表（链式组合的类型系统）
 
@@ -54,8 +54,10 @@
 | 12 门禁验收 | 全量变更 | **门禁报告+证据** | 验证 |
 | 13 测试补课 | 已有代码（行为已知） | 新增测试+覆盖率证据 | 验证 |
 | 14 文档/资源清理 | 资源路径 + 清理意图（删除/归档/移动/纯内容改） | **资源操作完成 + 变更清单**（含可逆性说明） | 文档·清理变体 |
+| 15 代码考古/审计 | 可疑代码段 / 最近提交范围 / 审计问题 | **考古结论清单**（三分类 + git 记录证据 + 建议） | 只读 |
 
 **合法衔接**：9→3（问题清单+设计文档）；10→8/7（代码地图作背景）；3→6（更新设计）；
+15→14/7（待删清单进清理或重构契约 Delta）；15→5/6（返修清单立项迭代/重构）；
 10→6→验证→14（先读懂文档→按设计改码→验证通过→最后删文档，**销毁排最后**，见 routing §3.5）。
 **非法衔接示例**（停下问）：9 的问题清单直接喂 6（6 要设计文档）→问"是否先落实成设计更新(3)？"；
 10 的代码地图喂 12（要全量变更）→地图不是变更，问意图。
@@ -83,12 +85,12 @@
 - **下一站**：补充确认→若涉及既有代码改动，进入设计驱动重构。**必查**：对每条设计改动核对现有代码消费方（impact_analysis），命中失配则必须建改码任务或显式声明无影响；未核对未声明 = Blocker。
 
 ## 场景 4 · 项目开发
-- **能力链**（最完整）：`brainstorm`→`plan`→`subagent`（条件：≥3 独立任务才派；不限改码，其他多代理场景同样适用）→每任务内嵌 `tdd`+`git`(commit，条件)→`review`（每任务间）→`verify`(S4)→`review`（终审）。subagent/git(commit) 按 cost-tiers 条件加载表可跳。
+- **能力链**（最完整）：`brainstorm`→`plan`→`impact`（条件：契约 Delta 含公共契约/接口变更，Affected 强制喂 impact_analysis，同 5/6/7；lite 跳过须声明）→`subagent`（条件：≥3 独立任务才派；不限改码，其他多代理场景同样适用）→每任务内嵌 `tdd`+`git`(commit，条件)→`review`（每任务间）→`verify`(S4)→`review`（终审）。subagent/git(commit) 按 cost-tiers 条件加载表可跳。
 - **契约**：设计→计划→任务产出→评审结论→验证证据→全绿变更，逐级喂下一能力；任一环断裂停下。
 - **工具**：S0 预检+S4 自省脚本；`tdd` 阶段遵守 coding-rules（ponytail/caveman 已内联为最小改动原则）。
 - **样例补全**：`brainstorm`/`plan` 按 `examples-to-spec.md` 补全用户举例为完整规格（含异常/边界/同类项）；`execute` 按补全清单实现，别只做点名的那几个。
-- **禁止**：无失败测试不写实现；魔法字符串不具名不提交；S4 未过不进 review。**下一站**：全绿后收尾→写 overview。
-- **新增器官**：standard/full 由 `conductor-brainstorm` 固化六段契约，review gate 通过后由 `conductor-memory` 沉淀；lite 跳过并声明。
+- **禁止**：无失败测试不写实现；魔法字符串不具名不提交；S4 未过不进 review；**契约 Delta 改公共契约/接口却未跑影响面核实且未声明省掉**。**下一站**：全绿后收尾→写 overview。
+- **新增器官**：standard/full 由 `conductor-brainstorm` 固化六段契约（Delta 含公共契约/接口变更时 Affected 喂 `conductor-impact`），review gate 通过后由 `conductor-memory` 沉淀；lite 跳过并声明。
 
 ## 场景 5 · 项目迭代
 - **能力链**：`brainstorm`（轻，确认变更范围）→`plan`→`tdd`（锁行为+实现）→`review`→`verify`→收尾。
@@ -109,7 +111,7 @@
 ## 场景 7 · 项目重构
 - **能力链**：`inventory`（盘点建台账）→`tdd`（行为基线锁等价性）→逐块改结构+差分→`review`→`verify`（行为等价证据）→收尾。
 - **契约**：现有代码+行为测试→等价重构代码→等价性证据+**全收口的迁移台账**。
-- **工具**：**迁移完整性守卫**——先读 `../../conductor-ledger/references/commitment-ledger.md`（通用框架）再读 `../../conductor-ledger/references/migration-integrity.md`（场景7特化），主用 `migration_ledger.py`（底层=承诺台账 shim）：
+- **工具**：**迁移完整性守卫**——先读 `../../organs/conductor-ledger/references/commitment-ledger.md`（通用框架）再读 `../../organs/conductor-ledger/references/migration-integrity.md`（场景7特化），主用 `migration_ledger.py`（底层=承诺台账 shim）：
   ①`init` 扫码建台账（清单来自代码非 AI 印象，`kind` 区分 entry/route/module/config，入口路由优先迁）；
   ②基线 characterization test 锁行为（证据填台账 `evidence`）；③逐块迁移+新旧差分对跑，一次一项；
   ④`check --path src --strict` 收尾门禁（pending/in_progress/无证据/skipped 无理由/drift 一律 FAIL）；
@@ -173,19 +175,26 @@
 - **禁止**：资源还有消费者就删除；无确认执行不可逆操作；借"清理"夹带代码/行为改动（那走场景 5）。
 - **下一站**：变更清单写入 overview「变更文件清单」→ 结束，或回到主任务链后续节点。
 
+## 场景 15 · 代码考古/审计（纯只读）
+- **触发**："为什么这么写 / 这段是不是历史遗留 / 它防的问题还在吗 / 最近哪次提交在拖后腿 / 新人多久能看懂"。
+- **能力链**：无（不改代码）。**主导**：器官 `conductor-review` 按 `audit-archaeology.md` 三节执行——①Git 历史考古（故意/遗留/防御过期三分类）②PR 级复盘（逐提交归因拖后腿）③新人可懂度审计；按用户问题选节或合并。
+- **产出**：结论清单，每条带 文件:行号 + git 记录证据（hash/blame）+ 建议（删/改/留）+ 严重度；证据拿不出标"存疑"。
+- **禁止**：改任何生产代码；凭印象归因（必须拿 git 记录逐条对）；把"发现该删"变成"顺手删了"。
+- **下一站**：待删项 → 场景 14 或重构契约 Delta；返修 → 场景 5/6；沉淀 → memory。
+
 ## 只读出口（只读路径专用）
-只读路径（9/10）出口**不是"测试全绿"**，而是"发现清单/代码地图/证据台账已交付且每条带源码位置或证据"；S4 走只读变体（不跑 verify）。
+只读路径（9/10/15）出口**不是"测试全绿"**，而是"发现清单/代码地图/证据台账已交付且每条带源码位置或证据"；S4 走只读变体（不跑 verify）。
 禁止对只读场景套用"未达标不许进 review"的改码门禁——会空转或误判。
 
 ## 缺口台账法（S4 自省专用）
 
 脚本生成草稿，人工逐条核实——脚本给线索，判断归 AI，两者都不省：
 ```bash
-python ../../conductor-review/scripts/scan_gaps.py --path src     # 缺口台账草稿
-python ../../conductor/scripts/verify.py --lang <lang>            # 验证命令退出码（薄 shim）
-python ../../conductor-ledger/scripts/debt_ledger.py --path src   # 技术债台账草稿
-python ../../conductor/scripts/commitment_ledger.py check --ledger .commitment-ledger.json --strict  # 承诺台账收口门禁（全场景，零未勾销，薄 shim）
-python ../../conductor/scripts/migration_ledger.py check --ledger .migration-ledger.json --path src --strict  # 迁移收口门禁（场景7 shim）
+python ../../organs/conductor-review/scripts/scan_gaps.py --path src     # 缺口台账草稿
+python ../../scripts/verify.py --lang <lang>            # 验证命令退出码（薄 shim）
+python ../../organs/conductor-ledger/scripts/debt_ledger.py --path src   # 技术债台账草稿
+python ../../scripts/commitment_ledger.py check --ledger .conductor/ledgers/commitment-ledger.json --strict  # 承诺台账收口门禁（全场景，零未勾销，薄 shim）
+python ../../scripts/migration_ledger.py check --ledger .conductor/ledgers/migration-ledger.json --path src --strict  # 迁移收口门禁（场景7 shim）
 ```
 > 技术债登记口径见 `tech-debt-ledger.md`——债标记≠已登记，未关闭项必须进 overview「未完成项」。
 

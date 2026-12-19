@@ -2,15 +2,15 @@
 
 > 记录已激活与候选的场景/机制，便于追踪演进。
 > 本文件是历史决策记录；当前器官/脚本/路径以 `../01-routing/organ-registry.md` 与 `skill-matrix.md` 为准，旧路径仅作追溯。
-> 状态：`🟢 已激活`（已进 SKILL.md、../../../conductor-plan/references/router/planning-core.md、../../../conductor/references/01-routing/scenarios.md 生效）/ `🟡 候选`（已识别未实现）。
-> 当前生效工作流：**十四场景 + 五路径（含文档·清理变体）+ S0–S5**。
+> 状态：`🟢 已激活`（已进 SKILL.md、../../organs/conductor-plan/references/router/planning-core.md、../01-routing/scenarios.md 生效）/ `🟡 候选`（已识别未实现）。
+> 当前生效工作流：**十五场景 + 五路径（含文档·清理变体）+ S0–S5**。
 
 ## 一、已激活（🟢，方案 A 全部落地于 2026-11-19）
 
 ### 场景 10 · 代码库理解（只读路径）
-- 定位：补"先搞懂"缺口；加载 `graphify` + `scan_gaps.py` + `../../../conductor-impact/references/architecture-contracts.md`。
+- 定位：补"先搞懂"缺口；加载 `graphify` + `scan_gaps.py` + `../../organs/conductor-impact/references/architecture-contracts.md`。
 - 产出：模块职责 + 调用链 + 断点清单 + 理解笔记 → overview。
-- 已写入：`../../../conductor/references/01-routing/scenarios.md` 场景 10、`../../../conductor-plan/references/router/planning-core.md` 判定表、`SKILL.md` 场景表。
+- 已写入：`../01-routing/scenarios.md` 场景 10、`../../organs/conductor-plan/references/router/planning-core.md` 判定表、`SKILL.md` 场景表。
 
 ### 场景 11 · 文档同步（文档路径）
 - 定位：治本项目 G07/G13/G15 类"文档-代码不一致"；加载 `grill-design` + `architecture-contracts`。
@@ -24,19 +24,19 @@
 - 已写入：同上三处。
 
 ### 场景 13 · 测试补课（验证路径，TDD 变体）
-- 定位：给已有代码加 characterization test，区别于 TDD 写新实现；加载 `../../../conductor-tdd/references/test-strategy.md`。
+- 定位：给已有代码加 characterization test，区别于 TDD 写新实现；加载 `../../organs/conductor-tdd/references/test-strategy.md`。
 - 禁止：无断言凑覆盖率、借机改实现行为。
 - 已写入：同上三处。
 
 ### 机制 1 · 路径字段（改码/只读/文档/验证）
-- S1 除判场景外必判路径，决定后续阶段。已写入 `../../../conductor-plan/references/router/planning-core.md` §2.5、`SKILL.md` 场景×阶段矩阵。
+- S1 除判场景外必判路径，决定后续阶段。已写入 `../../organs/conductor-plan/references/router/planning-core.md` §2.5、`SKILL.md` 场景×阶段矩阵。
 
 ### 机制 2 · 只读出口
 - 只读路径出口 = "清单已交付 + 证据可追溯"，非"测试全绿"；S4 拆改码/只读两变体。
-- 已写入 `SKILL.md` 与 `../../../conductor/references/01-routing/scenarios.md` 的"只读出口"。
+- 已写入 `SKILL.md` 与 `../01-routing/scenarios.md` 的"只读出口"。
 
 ### 机制 3 · 场景 × 阶段矩阵
-- 散落的裁剪规则收敛成统一矩阵，作为 S1 硬输出。已写入 `SKILL.md` 与 `../../../conductor-plan/references/router/planning-core.md`。
+- 散落的裁剪规则收敛成统一矩阵，作为 S1 硬输出。已写入 `SKILL.md` 与 `../../organs/conductor-plan/references/router/planning-core.md`。
 
 ### graphify 接入（场景 10/9）
 - 市场 skill `graphify`（代码知识图谱问答）+ 开源 `pip install graphifyy`。
@@ -56,8 +56,8 @@
 
 - 触发：用户一句话含多个有序动作（"先检查设计，然后写代码"）。
 - 能力：解析为有序场景链，逐段判场景+路径，前段产出喂给后段，设计闸门未过禁止写代码。
-- 已写入 `../../../conductor-plan/references/router/planning-core.md` §3.5（切分规则/链内闸门/无顺序词默认）、声明模板（链版）、
-  `SKILL.md` S1、`../../../conductor/references/01-routing/scenarios.md` 通用前置的场景链纪律。
+- 已写入 `../../organs/conductor-plan/references/router/planning-core.md` §3.5（切分规则/链内闸门/无顺序词默认）、声明模板（链版）、
+  `SKILL.md` S1、`../01-routing/scenarios.md` 通用前置的场景链纪律。
 - 示例："先检查 M4 设计是否完整，然后根据 M4 设计方案写代码" = 场景9（只读拷问设计）
   → 设计闸门 → 场景6（按设计改码）。
 
@@ -68,17 +68,17 @@
 - 结构化路由决策：场景链[]/路径/置信度(必填)/依据(语义)/待澄清/闸门。
 - 置信度分级：高≥0.8 直接走、中 0.5–0.8 声明确认、低<0.5 必须问用户给候选。
 - 声明模板带置信度与语义依据；可纠正兜底不变。
-- 已写入 `../../../conductor-plan/references/router/planning-core.md`（§2 语义三问/§2.1 锚点表/§4 结构化决策/§4.5 声明模板）、`SKILL.md` S1。
+- 已写入 `../../organs/conductor-plan/references/router/planning-core.md`（§2 语义三问/§2.1 锚点表/§4 结构化决策/§4.5 声明模板）、`SKILL.md` S1。
 
 ## 二·重构、路由升级为规划器（🟢 已激活 2026-11-19）
 
 - 认知转变：路由不是"匹配场景"而是"规划执行图"（节点=场景/边=链分支/模式=路径）。
 - 有限结构算子表（顺序/条件/否定/并行/回指）是唯一枚举项；业务语义交语义理解。
-- 场景 I/O 契约表（../../../conductor/references/01-routing/scenarios.md）：链式组合做类型校验，把"设计闸门"从特例泛化为契约推导，契约不符停下问。
+- 场景 I/O 契约表（../01-routing/scenarios.md）：链式组合做类型校验，把"设计闸门"从特例泛化为契约推导，契约不符停下问。
 - 决策结构加 `假设[]` 字段，必须明示让用户否决；失败降级到只读，绝不猜改码场景。
 - 执行中重规划：每节点完成后重评后续是否适用。
-- 已写入 ../../../conductor-plan/references/router/planning-core.md（§1 五层管线/§1.5 结构算子/§4 假设/§5 重规划/§6 降级纪律）、
-  ../../../conductor/references/01-routing/scenarios.md（I/O 契约表）、SKILL.md S1。
+- 已写入 ../../organs/conductor-plan/references/router/planning-core.md（§1 五层管线/§1.5 结构算子/§4 假设/§5 重规划/§6 降级纪律）、
+  ../01-routing/scenarios.md（I/O 契约表）、SKILL.md S1。
 
 ## 二·终、superpowers 内化 + 项目自包含（🟢 已激活 2026-11-19）
 
@@ -86,7 +86,7 @@
 - 工程纪律内化：superpowers 的 7 步工作流 / 写计划 / TDD / 系统化调试 / 代码评审 / 4 理念，
   提取为 conductor 自己的 `engineering-{workflow,tdd,debugging,code-review}.md`（含来源致谢）。
 - 全文改造：SKILL.md（定位/阶段矩阵/铁律）、references/01-routing/skill-matrix.md（加载表/清单/加载原则）、
-  ../../../conductor/references/01-routing/scenarios.md（委托内核→本 skill 执行）、../../../conductor-tdd/references/test-strategy.md、../../../conductor-memory/references/overview.md、preflight.py
+  ../01-routing/scenarios.md（委托内核→本 skill 执行）、../../organs/conductor-tdd/references/test-strategy.md、../../organs/conductor-memory/references/overview.md、preflight.py
   （移除 superpowers 依赖检查）。
 - 项目自包含：conductor 用到的全部外部工具 skill 搬进 `.agents/skills/`，
   不再依赖用户级安装。
@@ -99,7 +99,7 @@
   11 个整合为具名能力、1 个并入场景链并行算子（dispatching-parallel-agents）、
   3 个舍弃（using-superpowers 入口/诊断自检/写 skill 元能力，均给理由）。
 - 具名能力各有输入输出契约（`brainstorm/plan/execute/tdd/debug/review/receive-review/verify`；当前全表见 `../02-engineering/engineering-catalog.md`）。
-- 重写 ../../../conductor/references/01-routing/scenarios.md：13 场景全部写成显式**工程能力链** + 契约传递；
+- 重写 ../01-routing/scenarios.md：13 场景全部写成显式**工程能力链** + 契约传递；
   纯只读场景（9/10/12）明确"能力链：无"。
 - 效果：回答了"superpowers 的 skill 去哪了"和"怎么按它的流程工作"——场景链即答案。
 
@@ -108,7 +108,7 @@
 - 背景：用户指出遗漏 git 提交相关 skill。核查：superpowers 无独立 "git commit" skill，
   但 git 纪律散落在上游的隔离与分支收尾两个 skill 里，
   上一轮整合时压成了一句话，丢失了全部防呆细节。
-- 补进 `../../../conductor-brainstorm/references/engineering-workflow.md`（后改名 brainstorm-method.md，隔离/分支收尾内容经决策移除）：
+- 补进 `../../organs/conductor-brainstorm/references/engineering-workflow.md`（后改名 brainstorm-method.md，隔离/分支收尾内容经决策移除）：
   - 隔离工作区详解——检测已有隔离(含 submodule 陷阱)、原生工具优先、
     gitignore 先验并提交、目录优先级、沙箱 fallback、征求同意。
   - 分支收尾详解——验当前树测试、探环境三态、确认 base branch、精确菜单、
@@ -125,7 +125,7 @@
 ## 二·终5、样例归纳补全规则（🟢 已激活 2026-11-19）
 
 - 背景：用户举例设计功能时，AI 只做列举项、不补未列举同类；改文档/代码时只改明说那处、不改关联处。
-- 新增 `../../../conductor-brainstorm/references/examples-to-spec.md`：核心认知"用户举例 ≠ 完整需求"；触发信号（比如/例如/参考 X 那样/改这里但同类位置）；
+- 新增 `../../organs/conductor-brainstorm/references/examples-to-spec.md`：核心认知"用户举例 ≠ 完整需求"；触发信号（比如/例如/参考 X 那样/改这里但同类位置）；
   四步法（归纳意图→按 6 维度外推→分类呈现先确认→落地核对）；三类场景侧重（设计/文档关联项/代码关联项+异常）。
 - 关键平衡：补全 ≠ 擅自扩大——同类项可补并记录依据，判断项先问用户；禁止只做列举项、禁止假补全。
 - SKILL.md 挂 S1 识别/S2 补全/S3 关联核/S4 核对；scenarios 通用前置+设计/文档/开发场景+缺口台账第 7 项。
@@ -136,11 +136,11 @@
 - 修正上一轮误判：subagent-driven 不是"废了"（通用 agent 会派子代理），而是缺三条护栏；
   brainstorming 真正致命的是"先调查再开口/别问已回答的"，不是 Red Flags。
 - 补进细节（不简化、对照原文）：
-  - ../../../conductor-tdd/references/engineering-tdd.md：Verify RED（fail vs error）/Verify GREEN（跑全项目套件，漏报即失真）/
+  - ../../organs/conductor-tdd/references/engineering-tdd.md：Verify RED（fail vs error）/Verify GREEN（跑全项目套件，漏报即失真）/
     5 条最狠借口/红旗清单
-  - ../../../conductor-brainstorm/references/brainstorm-method.md：brainstorm 先调查再开口+首条消息+回述+两条红旗；
+  - ../../organs/conductor-brainstorm/references/brainstorm-method.md：brainstorm 先调查再开口+首条消息+回述+两条红旗；
     writing-plans 的 Interfaces(Consumes/Produces)+计划头+Self-Review 五问
-  - ../../../conductor-review/references/engineering-code-review.md：subagent 派单契约(brief 唯一需求源/记 BASE/不许自派 reviewer/
+  - ../../organs/conductor-review/references/engineering-code-review.md：subagent 派单契约(brief 唯一需求源/记 BASE/不许自派 reviewer/
     显式选 model)+fix-loop+完成台账+借口表
 - 整理 references：新增 references/05-meta/README.md 索引（25 份按五类导航、加载优先级、冲突规则）；
   来源致谢里的上游文件名加限定词避免误当本地引用；SKILL.md 挂索引指针。
@@ -148,23 +148,23 @@
 ### review_gate.py 机器强制独立 review（🟢 已激活 2026-11-19）
 - 背景：独立 review 门禁虽写入 SKILL.md，但仍是纪律门禁靠自觉；用户多次观察到 AI 跳过步骤。
 - 方案：新增 `scripts/review_gate.py --overview <path>`，机器校验 overview 的「独立 review 结果」章节 + Blocker 清零结论 + 报告路径引用 + 报告文件真实存在（防假证据）；非改码场景 `--waived` 显式豁免。退出码非 0 禁止收尾。
-- 已写入：`SKILL.md`（脚本清单/S5/独立review门禁小节/铁律8）、`../01-routing/skill-matrix.md`（脚本表）、`../../../conductor/references/01-routing/scenarios.md`（门禁总述）。5 组测试覆盖（无章节/无结论/报告不存在/完整/豁免）全通过。
+- 已写入：`SKILL.md`（脚本清单/S5/独立review门禁小节/铁律8）、`../01-routing/skill-matrix.md`（脚本表）、`../01-routing/scenarios.md`（门禁总述）。5 组测试覆盖（无章节/无结论/报告不存在/完整/豁免）全通过。
 
 ### overview 分层加载（🟢 已激活 2026-11-19）
 - 背景：实际 overview 半天从 91 行涨到 183 行 / 21.7KB，全量加载浪费 token；规范要求"引用不复制"却未执行，完整 review 报告被抄进主文件。
 - 方案：overview 分 L0 索引卡（≤12 行：场景/闸门/产物/未完成项/下一步）+ L1 摘要 + L2 详情引用；>30 行详情独立成 `.xxx.md`。S0 续接先只读 L0，按需读 L1/L2，禁止全量。
-- 已写入：`../../../conductor-memory/references/overview.md`（模板+加载协议+纪律第6条 L0 必填）、`SKILL.md`（S0 加载协议 + 会话记录节）。
+- 已写入：`../../organs/conductor-memory/references/overview.md`（模板+加载协议+纪律第6条 L0 必填）、`SKILL.md`（S0 加载协议 + 会话记录节）。
 
 ### 五项新能力 + SKILL.md 瘦身（🟢 已激活 2026-11-20）
 - 起因：用户反馈每次加载 conductor 消耗大量 token（SKILL.md 20KB 每次必读），且缺变更影响分析/技术债台账/接口迁移守卫/发布编排/缺陷复现入口。
 - 形态决策：全部做成**脚本 + reference 内化**，不新建独立 skill——脚本按需执行、reference 按需加载，都不占每次常驻 token，符合"唯一主控 + 项目自包含"。
 - 新增能力：
   - `scripts/impact_analysis.py`：符号/文件/diff → 引用者 + 建议测试草稿（场景 5/7，S1 影响面）。
-  - `scripts/debt_ledger.py` + `../../../conductor-ledger/references/tech-debt-ledger.md`：技术债标记扫描 + 债指数量化 + 台账字段（S4/S5，进 overview 未完成项）。原 P2「技术债治理」在此落地。
-  - `../../../conductor-impact/references/contract-migration.md`：接口契约四同步 + DB 迁移可逆性/锁表/兼容清单（场景 6/12，S2/S4）。
+  - `scripts/debt_ledger.py` + `../../organs/conductor-ledger/references/tech-debt-ledger.md`：技术债标记扫描 + 债指数量化 + 台账字段（S4/S5，进 overview 未完成项）。原 P2「技术债治理」在此落地。
+  - `../../organs/conductor-impact/references/contract-migration.md`：接口契约四同步 + DB 迁移可逆性/锁表/兼容清单（场景 6/12，S2/S4）。
   - `../04-guards/release-checklist.md` + `scripts/release_notes.py`：版本/CHANGELOG/tag/回滚清单 + conventional commits 生成草稿（场景 12/S5）。
-  - `../../../conductor-debug/references/engineering-debugging.md` 增强「最小复现构造」章节（场景 8）——原 P2 未列，因与已有 debugging skill 重复，选择增强而非新建。
-- 独立 review 完整规则从 SKILL.md 下沉到 `../../../conductor-review/references/independent-review.md`，SKILL.md 锁5/铁律8 只留指针。
+  - `../../organs/conductor-debug/references/engineering-debugging.md` 增强「最小复现构造」章节（场景 8）——原 P2 未列，因与已有 debugging skill 重复，选择增强而非新建。
+- 独立 review 完整规则从 SKILL.md 下沉到 `../../organs/conductor-review/references/independent-review.md`，SKILL.md 锁5/铁律8 只留指针。
 - **SKILL.md 瘦身**：20,002 → 11,539 字节（-42%），201 → 115 行；铁律8条/13场景/门禁机制/全部 reference 指针保留，解释性文字（起因/根因/分工细节）下沉到 reference。
 - 挂载同步：README 索引（26→30 份，D 类 6→10）、skill-matrix（阶段矩阵+脚本表）、scenarios（场景 5/6/8/12 + 门禁指针 + 缺口台账法）、overview 模板（技术债字段）。
 
@@ -185,7 +185,7 @@
 
 ### 环境依赖功能不砍 + 真实测试入口（🟢 已激活 2026-11-20）
 - 起因：用户反馈——没开 Docker 时 AI 把只能在真实环境验证的功能直接砍掉不写；开了 Docker 叫它跑真实测试，它仍复用原 mock 命令。核心是"实现功能"与"验证功能"被混淆。
-- 核心规则（`../../../conductor-impact/references/architecture-contracts.md` §4.5）：**无真实环境 ≠ 砍功能**——依赖 Docker/DB/Redis 的功能照常写生产 adapter，只在真实环境能验证的部分登记「待真实环境验证」未完成项；禁止"环境不支持所以不做"和"只写 fake 标完成"两错误出口。用户要真实测试时跑真实入口（`tests/integration/`），不是复用 mock 命令；若发现功能被砍先补实现。
+- 核心规则（`../../organs/conductor-impact/references/architecture-contracts.md` §4.5）：**无真实环境 ≠ 砍功能**——依赖 Docker/DB/Redis 的功能照常写生产 adapter，只在真实环境能验证的部分登记「待真实环境验证」未完成项；禁止"环境不支持所以不做"和"只写 fake 标完成"两错误出口。用户要真实测试时跑真实入口（`tests/integration/`），不是复用 mock 命令；若发现功能被砍先补实现。
 - 新增 `scripts/env_probe.py`：探测 docker daemon / compose 文件 / 集成测试目录 / DB-Redis 依赖信号，输出 needs_real_env + recommended_real_test_cmd，供 S0 写 overview 环境节、用户要真实测试时给入口。故意不纳入 httpx/requests（外部 API 适配器有正常默认实现，纳入会误报）。
 - 挂载：SKILL.md（S0/S2/S4 阶段 + 脚本清单 + 铁律第8条）、scenarios 通用前置 2b、skill-matrix（S0+脚本表）、test-strategy §5.5、README（脚本9→10+特性行）。
 - 断点模式清单加「环境缺失砍功能」（对照设计规格查生产代码是否仍有真实实现）。
@@ -194,7 +194,7 @@
 - 起因：用户提问"主线已定后，怎么保证迁移中 AI 不漏模块、功能无遗漏和断点"。核心认知：风险不在方向，在边角没被枚举出来；AI 上下文会丢会压缩，靠记忆必漏。需把记忆外置成机器可校验的台账。
 - 形态决策：沿用"脚本 + reference 内化"，不新建独立 skill（符合唯一主控 + 项目自包含）。
 - 新增 `scripts/migration_ledger.py`：三子命令——`init` 扫码建台账（清单来自代码非印象，kind 区分 entry/route/module/config，deps 弱信号仅供排序）、`next` 按依赖层序输出下一批（中断项优先=断点续接）、`check --strict` 收尾门禁（pending/in_progress/verified 无有效证据/skipped 无理由/drift 漏登记一律 FAIL）。证据支持 `report:` 路径并校验文件真实存在（防假完成，同 review_gate 哲学）。
-- 新增 `../../../conductor-ledger/references/migration-integrity.md`：五步法（盘点→行为基线→逐块迁移+差分→闸门→断点）+ 台账状态机 + 会话级约束提示词 + 完成判定。
+- 新增 `../../organs/conductor-ledger/references/migration-integrity.md`：五步法（盘点→行为基线→逐块迁移+差分→闸门→断点）+ 台账状态机 + 会话级约束提示词 + 完成判定。
 - 挂载：SKILL.md（场景表第7行/S1建台账/S4收口门禁/脚本清单/铁律第9条）、scenarios（场景7 能力链重写+I/O契约+缺口台账命令）、skill-matrix（S1/S4+脚本表）、05-meta README（索引+计数 30→31、D类 10→11）。
 - 测试：依赖层序（repo→service→main）、假证据拦截、report 文件存在校验、drift 检测、`init --merge` 保留已迁状态且新模块进 pending——全通过。
 - 台账文件 `.migration-ledger.json` 是项目本地状态，建议加入 .gitignore。
@@ -204,7 +204,7 @@
 - 形态决策：把上一轮的场景7专用台账**泛化为全场景引擎**，不新建第二套。
 - 新增 `scripts/commitment_ledger.py`：统一引擎（存储/状态机/门禁/断点）+ 多来源采集器（--from-modules 源码扫描 / --from-list 文档列表项 / --from-json / --stdin 供 impact_analysis 与 review 输出灌入 / --manual）；四子命令 init/next/check/show。防膨胀三纪律内化：机器扫优先、门禁只卡三个出口、skipped+reason 豁免留痕。
 - `scripts/migration_ledger.py` 降级为兼容 shim（固定 source=module，底层委托统一引擎），既有场景7文档与调用不破。
-- 新增 `../../../conductor-ledger/references/commitment-ledger.md`（通用框架：五类根因→三道防线→场景适配表→防膨胀→收敛后分工）；`../../../conductor-ledger/references/migration-integrity.md` 降级为场景7特化指针（先读通用文档）。
+- 新增 `../../organs/conductor-ledger/references/commitment-ledger.md`（通用框架：五类根因→三道防线→场景适配表→防膨胀→收敛后分工）；`../../organs/conductor-ledger/references/migration-integrity.md` 降级为场景7特化指针（先读通用文档）。
 - 挂载：SKILL.md（全场景横切行 + S0 采集/S4 核证据/S5 零未勾销 + 脚本清单 + 铁律9泛化）、scenarios（通用前置 5b + 缺口台账命令 + 场景7工具指针）、skill-matrix（S0/S4/S5 + 脚本表 11→12）、05-meta README（索引 + 计数 31→32、D类 11→12）、routing/router-prompt（场景7 迁移信号已在上一轮加）。
 - 测试：通用台账多来源采集、stdin 灌入、增量合并保留已迁状态+新项进 pending、假证据拦截、drift、check --strict、shim 兼容（PASS/FAIL 各路径）全通过。
 - 收敛后分工：commitment_ledger=引擎；migration_ledger=场景7 shim；examples-to-spec/impact_analysis/scan_gaps=提取器；contract-migration/architecture-contracts/independent-review=换眼验证；test-strategy/verify.py=证据来源。
@@ -241,7 +241,7 @@
 ### 成本档位 · lite / standard / full（🟢 已激活 2026-11-21）
 - 起因：用户反馈"一次运行最低四五十积分就没了"。诊断：入口 SKILL.md 9834 字符每轮全量注入；S0 强制 handoff/env_probe/承诺台账；S5 强制全新上下文独立 review 子代理——小改动跑全套是结构性空转，不是某一条规则写错。
 - 形态决策：不删门禁，改为**按风险判档**——低风险小改动走 lite，高风险仍走 full；省掉的每一步必须在路由声明列出来，可纠正、可审计。
-- 新增 `../../../conductor/references/01-routing/cost-tiers.md`：三档判定条件（规模/接口/清单/环境/设计/用户要求/置信度）、逐节点裁剪表、不可裁底线、lite 一行式声明、三问轻量复核与升档规则。
+- 新增 `../01-routing/cost-tiers.md`：三档判定条件（规模/接口/清单/环境/设计/用户要求/置信度）、逐节点裁剪表、不可裁底线、lite 一行式声明、三问轻量复核与升档规则。
 - `review_gate.py` 加 `--lite`：校验 overview 的「轻量复核（lite）」章节（档位标记 + Blocker 清零 + ≥3 条复核项 + ≥2 条行号/退出码证据），与 `--waived` 互斥，防"省成本"变"省门禁"。
 - 入口瘦身：SKILL.md 9834 → 3668 字符（-63%），场景表压缩、阶段矩阵改为要点、脚本清单收为一行；细节全部下沉到既有 reference，铁律与五道锁保留但合并为短句。
 - 挂载：SKILL.md（成本档位表 + S0–S5 按档裁剪 + 锁5 + 参考计数 33→34）、routing.md（§2.3 判档顺序 + 决策/声明模板加档位与"省掉"）、router-prompt.md（档位字段 + 管线 3.5）、scenarios.md（顶层裁切说明 + 通用前置 2b/3/5b 条件化 + review 门禁 lite 例外）、independent-review.md（档位裁切引言）、skill-matrix.md（矩阵裁剪说明 + review_gate --lite）、05-meta README（A 类 5→6、总数 33→34）、根 README。
@@ -253,7 +253,7 @@
 - 形态决策：conductor 降级为机体（状态机+门禁+决策权），新增 `skills/conductor-*`（与 conductor 同级） 下 10 个器官 skill（router/brainstorm/spec/tdd/review/learn/ledger/overview/impact/debug），每个只写 I/O、加载时机、降级；14 场景成为环境（只声明器官链）。`references/` 明确为"共享组织"，不是第二个大脑。
 - 新增 `../01-routing/organ-registry.md` 作为器官总线：8 器官映射、阶段调用表、废弃 skill 清单、状态文件纪律、测试入口。SKILL.md 重写为 3023 字符，器官各 685–979 字符。
 - 状态瘦身：`overview_path.py` 指针改为 `{"sid":"8位短hash"}`，兼容旧 session_id，`--end-session` 直接删文件，首次生成自动追加 4 个本地状态文件到 `.gitignore`；`commitment_ledger.py` 紧凑 JSON（省略空字段/重复 id/pending 默认），40 条示例 9060→1755 字符（-81%），`show/check` 完全兼容。
-- overview 两-tier：主文件只留 L0（≤8 行）+ review 章节，环境/L1/决策/证据/变更清单进 `.details.md`；`../../../conductor-memory/references/overview.md` 模板从 10.8k 压到约 3k 字符；`find_existing` 排除 `.details.md`。
+- overview 两-tier：主文件只留 L0（≤8 行）+ review 章节，环境/L1/决策/证据/变更清单进 `.details.md`；`../../organs/conductor-memory/references/overview.md` 模板从 10.8k 压到约 3k 字符；`find_existing` 排除 `.details.md`。
 - 协作 skill 裁剪：`metago-code-review-deep` 删营销/FAQ/重复分级表，只留五维+四级报告；`graphify` 删协议/license/竞品/FAQ 尾部（9370→5514 字符）；`grill-me` / `ponytail-review` / `caveman-compress` 标 DEPRECATED 并移出加载矩阵（不物理删除）；`ponytail` 明确不覆盖流程决策。
 - 测试补位：新增 `scripts/organ_contract_test.py` 与 `preflight.py --verify-organs`，验证器官接线、契约、降级路径、状态文件压缩与两-tier 模板；明确**不替代真实 LLM 会话效果评估**，后者用场景冒烟清单人工复核。
 - 关键决策：拆分的是"能力加载权"，不是"决策权"——器官给结论和证据，放行永远在 conductor；废弃 skill 只标记不删除，避免破坏既有安装；状态文件压缩但保留机器门禁可解析性。
@@ -269,9 +269,9 @@
 
 ## 三、P2 候选（🟡，有真实需求再加）
 
-- 安全审计（只读，加载 `../../../conductor-review/references/security-redlines.md`）
+- 安全审计（只读，加载 `../../organs/conductor-review/references/security-redlines.md`）
 - ~~技术债治理~~（🟢 已落地，见上「五项新能力」）
-- 依赖升级 / 迁移（运行时/框架升级 + 废弃 API 排查）—— 部分由 `../../../conductor-impact/references/contract-migration.md` 覆盖
+- 依赖升级 / 迁移（运行时/框架升级 + 废弃 API 排查）—— 部分由 `../../organs/conductor-impact/references/contract-migration.md` 覆盖
 - 独立 code review（只要分级清单，不进修复——已有 code-quality-review + metago）
 - 会话续接（读 handoff + overview 恢复上下文）
 - 原型 / POC（明确标记丢弃 or 转正式，禁止混入生产）
@@ -286,8 +286,8 @@
 
 - 背景：用户指出 conductor 本体脚本"很多和 conductor 关系不大"；统一安装/更新应独立成 skill；subagent 不应限于改码。
 - **脚本分流**（本体只留 preflight/env_probe + 6 shim）：
-  - `scan_gaps.py` / `source_purity.py` / `intent_gaps.py` → `conductor-review/scripts/`（代码审查机器证据归 review；04-guards/source-purity.md 一并迁入）
-  - `debt_ledger.py` → `conductor-ledger/scripts/`；`release_notes.py` + release-checklist.md → `conductor-git/`
+  - `scan_gaps.py` / `source_purity.py` / `intent_gaps.py` → `../../organs/conductor-review/scripts/`（代码审查机器证据归 review；04-guards/source-purity.md 一并迁入）
+  - `debt_ledger.py` → `../../organs/conductor-ledger/scripts/`；`release_notes.py` + release-checklist.md → `../../organs/conductor-git/`
   - 04-guards 目录清空删除；conductor 本体 scripts 只剩 2 个本体脚本 + 6 个薄 shim
 - **新增 `conductor-sync`（第 13 器官）**：统一安装/更新 conductor 家族到全局目录（sync-global.py 默认同步 conductor+conductor-*）+ 完整性三测试（organ_contract / organ_effect / script_parity）+ collaboration_skill_audit 迁入；SKILL.md + references/install-verify.md。
 - **subagent 泛化**：不限改码——任何可拆成独立/自包含/可验证单元的多代理场景（调研/分析/文档/审查）都按判据派发；brief 模板分改码/非改码两类；复核分改码两段评审与非码两查。conductor 侧 registry/matrix/catalog/cost-tiers/scenarios 同步改写。
@@ -311,8 +311,8 @@
   - 方法：六步管线（事务分类→意图分析→澄清循环（信息不足停下问）→拓扑推导→步骤展开→出图固化）+ 用户习惯适配。
   - 模板：generic 11 类通用场景（生活/业务/决策/排查/项目/运维/学习/谈判/创作/采购/模糊需求）。
   - `plan_validate.py`：结构校验（节点/边/控制流/退出判据/空转预算/置信度闸门）+ mermaid 生成。
-- **删除 `conductor-router`**：其通用判定方法（routing.md→planning-core.md、router-prompt.md→plan-prompt.md）迁入 conductor-plan/references/router/ 并去 conductor 化；conductor 特有的 scenarios.md/cost-tiers.md 移入 conductor 的 01-routing/；器官数 11 不变（plan 入 router 出）。
-- **场景适配层归 conductor**：原 conductor-plan/templates/conductor.md → conductor/references/01-routing/execution-graph-adapter.md（遵循"统一关联只在 conductor"原则，不放头脑风暴）。
+- **删除 `conductor-router`**：其通用判定方法（routing.md→planning-core.md、router-prompt.md→plan-prompt.md）迁入 ../../organs/conductor-plan/references/router/ 并去 conductor 化；conductor 特有的 scenarios.md/cost-tiers.md 移入 conductor 的 01-routing/；器官数 11 不变（plan 入 router 出）。
+- **场景适配层归 conductor**：原 ../../organs/conductor-plan/templates/conductor.md → conductor/references/01-routing/execution-graph-adapter.md（遵循"统一关联只在 conductor"原则，不放头脑风暴）。
 - **brainstorm 去 plan**：brainstorm-plan.md 改名 brainstorm-method.md，只留 brainstorm 澄清/拷问；plan 能力归 conductor-plan。
 - 测试基线：contract 39/39、effect 26/26（新增 plan 方法断言 + plan_validate 真实冒烟）、parity 18/18。
 
@@ -325,7 +325,7 @@
   - planning-method：第2步先切任务再推断、第3步加调研归属规则（research/think 必须标 serves_task）
   - schema + plan_validate：节点加 serves_task 字段，research/think 缺字段或指向不存在任务即 FAIL（已冒烟验证）
   - conductor-subagent + dispatch + cost-tiers：判据从"≥3 独立/≤2 不派"改为"≥2 个独立大任务即派，任务独立性与工作量优先于数量；≤2 仅限单一小改动或碎任务"
-- 新增 `conductor-plan/references/cases.md` 反例库（本案例完整入册 + 模板），SKILL.md 六步管线加"规划前扫反例库"。
+- 新增 `../../organs/conductor-plan/references/cases.md` 反例库（本案例完整入册 + 模板），SKILL.md 六步管线加"规划前扫反例库"。
 - 测试基线 39/39、31/31、18/18；全局已同步。未 push。
 
 ## 九、2026-11-21 第七轮：跳过判断的机器反向验证 + 设计→代码对称核对

@@ -23,15 +23,15 @@
 | 特性 | 说明 |
 |---|---|
 | **唯一主控** | 工程纪律已内化，不再有"治理外壳 + 外部工程内核"两套工作流；外部 skill 只是被调用的工具 |
-| **14 场景 + 5 路径** | 初始化/架构/设计/开发/迭代/重构/解 bug/拷问/理解/文档同步/门禁/测试补课/文档清理等；路径=改码/只读/文档/文档·清理变体/验证，决定跳过哪些阶段 |
+| **15 场景 + 5 路径** | 初始化/架构/设计/开发/迭代/重构/解 bug/拷问/理解/文档同步/门禁/测试补课/文档清理等；路径=改码/只读/文档/文档·清理变体/验证，决定跳过哪些阶段 |
 | **S0–S5 阶段机** | 会话开始 → 场景路由（同时判成本档位）→ 设计计划 → TDD 实现 → 自省补强 → review 收尾 |
-| **机体—器官—环境架构** | conductor 只做状态机/门禁/决策；11 个 `skills/conductor-*` 是单一能力器官（路由/澄清与规格/TDD/review/记忆/台账/影响面/调试/子代理派发/版本动作/安装同步），14 场景是工作环境；入口 SKILL.md 约 3.0k 字符 |
+| **单技能 + 内部器官架构** | WorkBuddy 只安装 `conductor` 一个 skill；11 个器官收在 `skills/conductor/organs/conductor-*/ORGAN.md`，可按名字单独触发但不单独安装；15 场景是工作环境 |
 | **成本档位 lite/standard/full** | 小改动只跑必要步骤（省掉 overview L1 交接/env_probe/台账/影响面/契约固化/沉淀回写/独立子代理），高风险仍跑全套；判档与"省掉"写进路由声明可纠正 |
 | **结构化路由** | 不靠关键词匹配，用"语义三问 + 有限结构算子"把一句话解析成执行图，带置信度、假设明示、可纠正 |
 | **五道锁 + 铁律** | 写码前/中/后、提交前、交付前独立 review，把"建议"变"门禁" |
-| **确定性脚本** | conductor 本体 8 个工作流入口（`preflight/env_probe` + 6 个薄 shim，实现唯一真相源在器官目录，`script_parity_test.py` 防漂移）；统一同步与完整性三测试归 `conductor-sync` |
+| **确定性脚本** | conductor 本体 8 个工作流入口（`preflight/env_probe` + 6 个薄 shim，实现唯一真相源在器官目录，`script_parity_test.py` 防漂移）；统一同步与完整性三测试归内部器官 `sync` |
 | **真实环境纪律** | 无 Docker/DB 时**不砍功能**：生产实现照写，只在真实环境能验证的部分标「待验证」；用户要真实测试时跑真实入口（如 `tests/integration/`），不复用 mock 命令 |
-| **会话记录** | **一个会话一个 overview**，由会话指针 `.conductor-session.json` 锚定（同会话多轮归同一文件，跨 agent 通用、零环境变量依赖；换任务 `--new-session`），按"记什么/不记什么"过滤，问题带状态；分层加载（L0 索引卡 / L1 摘要 / L2 详情引用） |
+| **会话记录** | **一个会话一个 overview**，由会话指针 `.conductor/session.json` 锚定（同会话多轮归同一文件，跨 agent 通用、零环境变量依赖；换任务 `--new-session`），按"记什么/不记什么"过滤，问题带状态；分层加载（L0 索引卡 / L1 摘要 / L2 详情引用） |
 
 ## 工作流程
 
@@ -55,16 +55,17 @@ flowchart LR
 
 ```
 skills/
-├── conductor/                  ← 核心主控 skill
-│   ├── SKILL.md                ← AI 加载入口（触发元数据 + 门禁 + 阶段矩阵）
-│   ├── references/             ← 5 份机体级文档（方法已拆到器官）
-│   │   ├── 01-routing/         ← 器官总线、skill 矩阵
-│   │   ├── 02-engineering/     ← 工程纪律（内化自 superpowers）
-│   │   └── 05-meta/            ← 索引 + 路线图
-│   └── scripts/                ← 8 个工作流入口（6 个薄 shim）；测试套件在 conductor-sync
-├── conductor-plan / -brainstorm / -tdd / -review / -memory / -ledger / -impact / -debug / -subagent / -git / -sync
-│                               ← 11 个器官 skill（与 conductor 同级目录；编码规则在 conductor-tdd/references）
-├── (原协作 skill)              ← 全部 10 个原目录已删除：3 个方法并入器官，7 个判定废弃
+├── conductor/                       ← WorkBuddy 唯一安装的 skill
+│   ├── SKILL.md                     ← 入口：状态机 + 门禁 + 器官索引 + 15 场景
+│   ├── references/
+│   │   ├── 01-routing/              ← 器官总线、skill 矩阵、15 场景、执行图适配
+│   │   ├── 02-engineering/          ← 工程纪律（内化自 superpowers）
+│   │   ├── 05-meta/                 ← 索引 + 路线图
+│   │   └── organs/INDEX.md          ← 11 个内部器官的名字→文档索引
+│   ├── organs/                      ← 11 个内部器官（ORGAN.md + references + scripts）
+│   │   ├── conductor-plan/ ...
+│   │   └── conductor-sync/          ← 单技能同步脚本 + 三套完整性测试
+│   └── scripts/                     ← 8 个工作流入口（6 个薄 shim，实现在 organs/）
 └── ...
 ```
 
@@ -78,7 +79,7 @@ skills/
 git clone https://github.com/sao-lang/skills.git
 ```
 
-克隆后，把 `skills/` 下的各个 skill 目录放到你所用 agent 的 skill 目录（见下表"跨 agent 目录约定"）。
+克隆后，**只把 `skills/conductor/` 一个目录**放到你所用 agent 的 skill 目录（见下表"跨 agent 目录约定"）。11 个器官已收在该目录内部，不要再复制 `conductor-*` 平级目录。
 
 ### 方式二：skills CLI 按需安装单个 skill
 
@@ -149,13 +150,13 @@ python skills/conductor/scripts/preflight.py --project-root .
 
 ---
 
-## 器官（原协作 skill 已并入或废弃）
+## 内部器官（原协作 skill 已并入或废弃）
 
-conductor 是唯一主控；下列 11 个器官各负责一种能力，方法与脚本已自包含，无需单独安装外部 skill：
+conductor 是唯一安装的主控 skill；下列 11 个器官收在 `conductor/organs/`，各负责一种能力，可按名字单独触发但不单独安装。索引见 `conductor/references/organs/INDEX.md`：
 
 | 器官 | 类型 | 职责 |
 |---|---|---|
-| `conductor-plan` | 规划（蓝图设计） | 通用流程图引擎：意图分析→澄清→执行图（吸收 router 场景判定与 brainstorm plan 能力）；被 conductor 调用时接 14 场景 |
+| `conductor-plan` | 规划（蓝图设计） | 通用流程图引擎：意图分析→澄清→执行图（吸收 router 场景判定与 brainstorm plan 能力）；被 conductor 调用时接 15 场景 |
 | `conductor-brainstorm` | 澄清与规格（感官 + 契约） | 需求澄清、设计拷问、规格固化（已并入 grill-design 与 spec 的六段变更契约） |
 | `conductor-tdd` | 执行（肌肉） | RED-GREEN-REFACTOR 与验证证据 |
 | `conductor-review` | 审查（免疫系统） | 独立换眼与七维审查（已并入 code-quality-review） |
@@ -165,7 +166,7 @@ conductor 是唯一主控；下列 11 个器官各负责一种能力，方法与
 | `conductor-debug` | 诊断（诊断系统） | 根因与最小复现 |
 | `conductor-subagent` | 派发（外包车间） | 子代理派发：任何适用多代理的场景按判据把任务派给全新上下文子代理，省主上下文（条件触发，AI 看着选） |
 | `conductor-git` | 版本动作（手脚） | 版本动作：提交（精确暂存 / message / hooks）+ 发版（版本 / CHANGELOG / tag / 回滚） |
-| `conductor-sync` | 安装同步（装机与质检车间） | 统一安装/更新 conductor 家族到智能体全局目录 + 完整性三测试 |
+| `conductor-sync` | 安装同步（装机与质检车间） | 只安装/更新 `conductor` 一个 skill 到全局 + 完整性三测试 + 旧平级目录清理 |
 
 原 `grill-me` / `metago-code-review-deep` / `graphify` / `ponytail` / `caveman` 系列经测试判定废弃并物理删除；历史见 `roadmap.md`。
 
@@ -203,26 +204,20 @@ git pull origin main
 conductor 提供了同步脚本：
 
 ```bash
-python skills/conductor-sync/scripts/sync-global.py          # 同步 conductor 家族到全局目录
-python skills/conductor-sync/scripts/sync-global.py --dry-run # 只看差异，不实际复制
+python skills/conductor/organs/conductor-sync/scripts/sync-global.py            # 只同步 conductor 一个 skill
+python skills/conductor/organs/conductor-sync/scripts/sync-global.py --dry-run  # 只看差异，不实际复制
 ```
 
 > **Windows 无符号链接权限**，全局安装采用**复制**而非软链——仓库是唯一真相源，
 > 改完/拉取后必须重新同步，全局副本才会更新。
 
-若要同步**全部** skill 到全局（在仓库根执行）：
-
-```bash
-cp -r skills/* ~/.workbuddy/skills/
-```
-
-> 该命令只覆盖仓库中存在的 skill，不会删除全局目录里额外的 skill（如自行安装的 `superpowers`）。
+同步脚本会检测全局目录下旧的平级 `conductor-*` 目录；确认后可用 `--prune-legacy` 把它们移到 `~/.workbuddy/` 的备份目录（可恢复），这样 WorkBuddy 只会看到一个 conductor。
 
 ### 3. 核对版本
 
 ```bash
 git log --oneline -5                              # 在仓库根看最近更新
-python skills/conductor-sync/scripts/sync-global.py --dry-run     # 无"需同步"提示即全局与仓库一致
+python skills/conductor/organs/conductor-sync/scripts/sync-global.py --dry-run  # 无"需同步"提示即全局与仓库一致
 ```
 
 ---
@@ -233,24 +228,26 @@ python skills/conductor-sync/scripts/sync-global.py --dry-run     # 无"需同�
 
 本 skill 刻意做了分层，避免每次任务把全部文档塞进上下文：
 
-- `SKILL.md` 是唯一每次加载的入口，已从 9.8k 字符压到约 3.7k 字符（-63%），细节下沉到 reference。
-- `references/` 仅 5 份机体级文档；方法大文件已拆到器官 `references/`，按阶段/触发条件加载，不整份读。
-- **器官化**：11 个器官 skill 保持精简，方法文档与脚本已从 conductor 拆到各器官目录，可独立工作；原 10 个协作 skill 目录已全部物理删除（3 个方法并入器官，7 个经测试判定废弃）。映射见 `organ-registry.md`。
+- `SKILL.md` 是唯一常驻的入口描述，细节下沉到 `references/`，器官文档与脚本按名字触发才读取。
+- WorkBuddy 只注册 1 个 skill（而不是 12 个），省掉 11 份元数据描述的每轮 token 开销，也减少误触发。
+- **内部器官**：11 个器官收在 `conductor/organs/`，以 `ORGAN.md` 声明能力，可按名字单独触发但不单独安装；映射见 `references/organs/INDEX.md`。
+- **路由卡（S1 减负）**：`scripts/route.py` 把场景/路径/档位/裁剪判定机器化，喂结构化信号拿回 <1.5k 的卡（`--explain` 可直接贴进声明），替代读 `planning-core`+`cost-tiers`+`organ-registry`+`scenarios` 四件套（省 ~47.5k 字符）。规则冲突时文档是真相源，须同步修脚本。
+- **动作卡（执行期减负）**：`plan_run.py next` 附 `action_card.read:[{file,lines,why}]`，AI 只读该步文档的行号切片，不读整份器官文档；映射在 `organs/conductor-plan/references/action-cards.json`，改文档后跑 `plan_run.py verify-cards` 校行号。
 - **会话记录两-tier**：主文件只有 L0（≤8 行）+ review 章节，详情进 `.details.md`；续接默认只读主文件。
-- **状态文件最小化**：`.conductor-session.json` 只存 8 位 sid；`.commitment-ledger.json` 紧凑 JSON（40 条示例从 9.1k→1.8k 字符，-81%），首次生成自动加入 `.gitignore`。
+- **状态文件最小化**：`.conductor/session.json` 只存 8 位 sid；`.conductor/ledgers/commitment-ledger.json` 紧凑 JSON，首次生成自动加入 `.gitignore`。
 - **成本档位**：S1 判 lite/standard/full，lite 省掉 overview L1 交接/env_probe/台账/影响面/契约固化/沉淀回写/独立 review 子代理（改用 `review_gate.py --lite` 的轻量复核），高风险仍走全套；判档与省掉的步骤写进路由声明可纠正。
 - overview 采用 L0 索引卡（≤12 行）+ L1 摘要 + L2 详情引用，续接先只读 L0。
 
 ### 安全与隐私
 
 - overview / 交接文档写入前必须脱敏（无密钥 / token / PII）。
-- 安全红线（`skills/conductor-review/references/security-redlines.md`）：密钥不硬编码、不可信输入 fail-closed、危险操作路由、成本闸门。
+- 安全红线（`skills/conductor/organs/conductor-review/references/security-redlines.md`）：密钥不硬编码、不可信输入 fail-closed、危险操作路由、成本闸门。
 
 ### 故障排查
 
 | 现象 | 处理 |
 |---|---|
-| 提示某 skill 缺失 | 跑 `preflight.py` 看安装命令；或重装对应 skill |
+| 提示某器官缺失 | 跑 `preflight.py --verify-organs` 检查 `conductor/organs/` 是否完整；重新同步 conductor |
 | 路由判断不对 | 在路由声明阶段直接说"这是场景 X / 这是只读路径"，立即重路由 |
 | 审查报 Blocker | 按 finding 修复后重新派独立子代理复审，不可复用旧报告 |
 | 全局副本没更新 | 重新跑 `sync-global.py`（Windows 是复制不是软链） |
@@ -259,9 +256,9 @@ python skills/conductor-sync/scripts/sync-global.py --dry-run     # 无"需同�
 
 规则集中在 `references/`，可按项目裁剪：
 
-- 编码规则：`skills/conductor-tdd/references/coding-rules-*.md`（通用 + 各语言）
-- 门禁与安全：`skills/conductor-review/references/`（源码纯净、安全红线）、`skills/conductor-git/references/release-checklist.md`（发布）
-- 场景与路由：`skills/conductor/references/01-routing/`（scenarios / cost-tiers / 执行图适配层）；通用规划方法：`skills/conductor-plan/references/`
+- 编码规则：`skills/conductor/organs/conductor-tdd/references/coding-rules-*.md`（通用 + 各语言）
+- 门禁与安全：`skills/conductor/organs/conductor-review/references/`（源码纯净、安全红线）、`skills/conductor/organs/conductor-git/references/release-checklist.md`（发布）
+- 场景与路由：`skills/conductor/references/01-routing/`（scenarios / cost-tiers / 执行图适配层）；通用规划方法：`skills/conductor/organs/conductor-plan/references/`
 
 改动前建议先看 `skills/conductor/references/05-meta/roadmap.md`，了解某能力为何这样设计；改完记得同步到你的全局目录。
 

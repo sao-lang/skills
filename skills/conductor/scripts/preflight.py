@@ -17,9 +17,10 @@ from pathlib import Path
 # 外部 skill 已按筛选测试处理：3 个改名并入器官，其余废弃；主链不再依赖外部 skill。
 EXTERNAL_SKILLS: dict[str, str] = {}
 
-# conductor 器官 skill：与 conductor 同级安装（或全局 ~/.workbuddy/skills/）
+# conductor 内部器官：单技能打包后全部位于 conductor/organs/conductor-*/ORGAN.md
+CONDUCTOR_ROOT = Path(__file__).resolve().parents[1]
 ORGAN_SKILLS: dict[str, str] = {
-    name: "随 conductor 仓库安装到同级 skills 目录，或同步到 ~/.workbuddy/skills/"
+    name: "随 conductor 单技能包一起安装，位于 conductor/organs/<name>/ORGAN.md"
     for name in (
         "conductor-plan", "conductor-brainstorm",
         "conductor-tdd", "conductor-review",
@@ -60,6 +61,11 @@ def skill_present(name: str, project_root: Path) -> bool:
     return any(c.is_dir() for c in candidates)
 
 
+def organ_present(name: str) -> bool:
+    """单技能打包后，器官随 conductor 一起落盘；不再检查平级 skill 目录。"""
+    return (CONDUCTOR_ROOT / "organs" / name / "ORGAN.md").is_file()
+
+
 def tool_present(cmd: str) -> bool:
     return shutil.which(cmd) is not None
 
@@ -71,7 +77,7 @@ def main() -> int:
                     help="只检查这些语言的工具；默认检查全部语言工具（仅报告，不强制全装）")
     ap.add_argument("--skip-skills", action="store_true", help="跳过外部 skill 检查")
     ap.add_argument("--verify-organs", action="store_true",
-                    help="同时检查 10 个 conductor 器官 skill 是否安装（与 conductor 同级或全局）")
+                    help="同时检查 11 个内部器官文档是否随 conductor 一起安装")
     args = ap.parse_args()
 
     root = Path(args.project_root).resolve()
@@ -84,7 +90,7 @@ def main() -> int:
 
     if args.verify_organs:
         for name, hint in ORGAN_SKILLS.items():
-            if not skill_present(name, root):
+            if not organ_present(name):
                 missing.append(Missing("organ", name, hint))
 
     langs = args.langs if args.langs is not None else list(LANG_TOOLS)
