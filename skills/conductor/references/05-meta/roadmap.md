@@ -342,3 +342,40 @@
   命中失配必须建改码任务或显式声明无影响，否则 Blocker）；scenarios 场景2/3 下一站从软提示升级为必查。
 - cost-tiers 加反向验证表；review SKILL.md 方法源说明。
 - 实测：冲突场景 FAIL、一致场景 PASS（两类冲突均验证）；测试基线 39/39、38/38、18/18；全局同步。未 push。
+
+## 十、2026-12-23 第八轮：SDD 工作流融合（新增 conductor-sdd 器官）
+
+- 来源：ironforge SDD 工作流规范（GitHub Spec Kit 本地化：specify→clarify→plan→tasks→analyze→implement，产物 `specs/NNN-feature/`，追溯链 FR-N↔T-###↔FP-N↔test）。ironforge 已在项目内做过一次 conductor 精简整合（方法并入产物、机器退役为备选），本次将该能力回流为通用 skill 的条件器官。
+- 决策（用户确认）：① 新器官接入而非双模式散改各器官；② SDD 模式下 contract_check/coverage_check/wiring_gate 退役为 generic 备选，追溯表承担接线/覆盖职责（单一事实来源，禁 change-contract 与 spec.md 双轨并存）。
+- 落地：
+  - 新增 `organs/conductor-sdd/`（ORGAN.md + references/sdd-workflow.md：五阶段执行法、追溯表格式、spec 最小骨架、降级条款）
+  - SKILL.md：L2 编排加第 0 步 SDD 探测；L1 映射加 SDD/spec-kit→sdd
+  - organ-registry.md（11→12 器官）、INDEX.md、hard-gates.md 第 5 条加 SDD 例外
+- 兼容性：不命中 SDD 信号（无 `.specify/`、无 specs/、用户未点名）的完全不走新器官，默认流程零改动。
+
+### 2026-12-23 补充：文档文件管理方案融入（同轮，来源 ironforge 文档规范 + gate.py G-Docs）
+
+- 新增 `references/02-engineering/docs-management.md`：文档四类型（规范/设计/计划/ADR）、头部元信息（类型|状态|负责人|更新，状态仅 规划中/生效）、注册表唯一索引+双向一致+同步映射、反重复规则、篇幅纪律（设计≤400/规范≤200/ADR≤60）、生命周期（废弃直接物理删，不留僵尸文档）、与 specs/ 的豁免边界。
+- 新增 `organs/conductor-sdd/scripts/doc_gate.py`：注册表↔磁盘双向一致（specs/ 目录条目按项目根解析）、头部元信息、重复标题、链接失效、篇幅超限 WARN、未申报顶层目录 WARN。已在 ironforge 实测 FAIL=0。
+- 接线：hard-gates 第 11 条加 doc_gate 必跑；scenarios.md 场景 11 工具节接入；skill-matrix.md 脚本表注册；conductor-sdd ORGAN.md 方法源与自带清单更新。
+
+## 十一、2026-12-23 第九轮：注释纪律机器化 + 注释风格两禁区 + 会话续接
+
+- 用户报三个缺口：①要求补注释最终没补（规则在 coding-rules-common §3 但无机器核对）；②注释两极化——未定义黑话（"fork 锚"）或教学腔啰嗦；③会话第二轮"继续"后 conductor 流程被丢掉。
+- 落地：
+  - 新增 `organs/conductor-review/scripts/comment_gate.py`：--git/--files 扫变更文件公开函数/类/导出符号缺 docstring/注释即 FAIL（Python AST + TS/Go/Dart 正则启发式；测试文件跳过）。正反用例自测通过（2 FAIL 命中、private/test 跳过、ironforge main.py 0 缺口）。
+  - coding-rules-common §3.x 新增注释风格两禁区：A 禁未定义黑话（名词必须是真实符号/通用术语/已定义概念，30 秒可查性自查）；B 禁教学腔（不复述代码、常规 ≤3 句、双向自查）。语义层归 S5 独立 review 核 Blocker。
+  - hard-gates 第 4 条加注释完整性门禁：收尾必跑 comment_gate 退出 0；声明补注释未跑门禁 = 假完成。
+  - SKILL.md 新增「会话续接纪律」：进入 conductor 流程后"继续"= 从 session.json + overview L0「下一步」断点续接直到收尾；overview.md L0「下一步」升级为强制断点格式（阶段+动作+器官/命令，收尾前禁留空）。
+  - 用户级 MEMORY.md 写入续接与注释两条强制规则（跨项目兜底）。
+- 测试 48/48、59/59、18/18；已同步全局。
+
+## 十二、2026-12-23 第十轮：真实环境冒烟清单门禁（FP-N 清单法）
+
+- 用户问"怎么保证必走真实环境测试并有冒烟文档保证效果"——原 gate 8 只有原则性条款，无清单前置与留痕格式。
+- 落地：新增 `references/02-engineering/smoke-testing.md`（真实环境/mock 边界表、FP-N 冒烟清单模板、收尾逐条执行与证据三件套、BLOCKED 阻断流程、与 SDD/env_probe/场景12 接点）。
+- 强化：hard-gates 第 8 条——S2 必须预写 FP-N 冒烟清单（无清单不进 S3，防清单迁就实现）；收尾必跑 env_probe + 清单逐条真实环境执行，证据=命令→退出码→关键输出，逐条回写，禁只写汇总"冒烟通过"；未全 ☑（或 BLOCKED 经用户确认）禁收尾。sdd-workflow 追溯表 FP-N 即冒烟文档；scenarios 场景 12 能力链接入。
+
+### 2026-12-23 补充：分层测试矩阵（单测/集成/E2E/冒烟强制判层）
+
+- 用户问"流程会不会让 AI 走完整测试方案"——金字塔策略已有但触发是软的。test-strategy.md §6 新增分层测试矩阵：任何源码变更→单测+覆盖率；跨模块 diff（≥2 模块/目录）→集成测试；env_probe needs_real_env=true→真实环境测试；公共契约/关键链路→E2E；收尾→FP-N 冒烟逐条。跳过须声明省掉，review_gate 反向验证核对（跨模块 diff 无集成证据=FAIL）。hard-gates 第 4 条同步。

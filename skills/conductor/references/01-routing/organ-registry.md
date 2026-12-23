@@ -4,7 +4,7 @@
 > **15 场景是工作环境**（只声明本环境调用哪些器官）；方法文档与脚本已**从 conductor 拆到各器官目录**，conductor 的 `references/` 只留兼容指针。每个器官自带 `references/` 与需要的 `scripts/`，可独立工作。
 > 本表是"器官总线"：conductor 只按表调用，不在入口重复器官内部步骤。
 
-## 一、器官清单（11 个）
+## 一、器官清单（12 个）
 
 | 内部器官 | 类型 | 职责 | 调用阶段 | 输入 → 输出 | 缺失降级 |
 |---|---|---|---|---|---|
@@ -18,6 +18,7 @@
 | `conductor-debug` | 诊断（诊断系统） | 根因与最小复现 | 场景 8 | 现象/报错 → 根因 + 复现 + 回归要求 | 复现不了停下问用户 |
 | `conductor-git` | 版本动作（手脚） | 任务内提交 + 发版编排 | 条件触发（每任务 GREEN 后提交；用户说发版/上线走 `release_notes.py` + release-checklist） | 任务文件清单 → commit hash + overview 变更行；tag/CHANGELOG/回滚清单 | 沙箱拒绝登记 git 阻塞；非 git 目录交回重路由 |
 | `conductor-subagent` | 派发（外包车间） | 子代理派发（全新上下文执行任务，省主上下文） | **任何适用多代理的场景**（改码 S3、批量调研、多文档产出、并行分析等）按判据条件触发 | 任务 brief → 子代理结果 + 评审/复核结论 | 无子代理能力则主上下文直做并声明；连续返修 ≥2 轮停下问用户 |
+| `conductor-sdd` | 开发主干（骨骼，条件加载） | SDD 规范驱动开发五阶段：specify→clarify→plan→tasks→analyze→implement | L2 开发任务且命中 SDD 信号（项目有 `.specify/` / 用户点名 SDD / 已有 `specs/` 延续） | 功能描述 → `specs/NNN-feature/{spec,plan,tasks}.md` + 追溯链 FR↔T↔FP↔test 核对 | 无 `.specify/` 只建 `specs/`+内嵌模板；无冒烟脚本 FP 环降级为验收场景编号；不命中信号则本器官不加载 |
 | `conductor-sync` | 安装同步（装机与质检车间） | 只安装/更新 `conductor` 一个 skill 到全局 + 清理旧平级目录 + 完整性三测试 | 用户说同步/安装/更新 skill 时；改完 skill 落全局时 | 项目 conductor/ → 全局单目录复制 + 三测试通过计数 | 列差异交用户确认；测试失败如实报告禁交付 |
 
 ## 二、阶段 → 器官调用（standard/full；lite 按 `../01-routing/cost-tiers.md` 裁剪）

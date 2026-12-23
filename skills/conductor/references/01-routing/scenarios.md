@@ -146,14 +146,14 @@
 - **能力链**：局部 `brainstorm`（只核差异）→改文档/注释→`verify`（核签名，不跑新功能 tdd）。**路径**：S2→S3'(只改文档)→S4→S5。
 - **契约**：代码签名+现有文档/注释→差异清单→同步后文档/注释。
 - **覆盖范围**（均为"说明性文字与代码一致"）：①独立文档 .md/设计文档与代码不符→修订文档；②代码内注释/docstring（补注释、修过时注释、补 docstring、注释与签名不符）→修订注释。**不改代码行为**，故**不触发 S3 的 TDD、不触发 S5 独立 review**；改后按 `coding-rules-common.md` §0/§3 注释方案核对。
-- **工具**：`grill-design-SKILL.md` 拷问完整性 + `architecture-contracts.md` 核契约；差异逐条勾销拿行号证据。
+- **工具**：`grill-design-SKILL.md` 拷问完整性 + `architecture-contracts.md` 核契约；差异逐条勾销拿行号证据。项目有 `docs/README.md` 注册表时必跑 `../../organs/conductor-sdd/scripts/doc_gate.py`（注册表双向一致/元信息/链接，方法见 `../02-engineering/docs-management.md`）。
 - **样例补全**：用户点名改一处时按 `examples-to-spec.md` §4B **全文搜同概念其他出现**（其他章节/文档/索引/示例；注释则搜同模块同类函数/字段 docstring），列清单确认后一次改全。
 - **禁止**：只改点名处留同概念其他不一致（G07/G13/G15）；只改代码不改文档；静默改历史结论；**补注释夹带代码逻辑改动**（改行为走场景5）。
 - **下一站**：差异全勾销+签名核对通过→S5 收尾。
 
 ## 场景 12 · 门禁验收 / 发布（验证路径）
 - **路径**：跳过新功能设计，S4 全量验证→S5 交付判定。**能力链**：无（只验证）。
-- **主导**：`preflight.py`→`verify.py --lang <每个语言>`→`scan_gaps.py`（conductor-review）→`debt_ledger.py`（conductor-ledger）→`conductor-review` 七维审查（Blocker 清零门禁）。
+- **主导**：`preflight.py`→`env_probe.py`（真实环境探测+冒烟入口命令）→`verify.py --lang <每个语言>`→`scan_gaps.py`（conductor-review）→`debt_ledger.py`（conductor-ledger）→`conductor-review` 七维审查（Blocker 清零门禁）→**FP-N 冒烟清单逐条真实环境执行**（证据：命令→退出码→关键输出，方法见 `../02-engineering/smoke-testing.md`）。
 - **出口**：门禁全绿+全部证据入 overview，否则**禁止合并/发布**。涉及发布按 release-checklist（conductor-git 自带）走版本/CHANGELOG/tag/回滚，`release_notes.py --since <tag>` 出草稿。
 - **禁止**：带 Critical/阻塞项收尾；用"测试大概没问题"代替退出码。**下一站**：全绿→交付→写 overview。
 

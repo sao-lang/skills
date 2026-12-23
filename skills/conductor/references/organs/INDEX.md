@@ -1,6 +1,6 @@
 # 内部器官索引（单技能打包）
 
-> WorkBuddy 只安装 `conductor` 一个 skill。下表 11 个器官是**内部能力**，文档位于 `organs/conductor-*/ORGAN.md`，不单独注册为 skill。
+> WorkBuddy 只安装 `conductor` 一个 skill。下表 12 个器官是**内部能力**，文档位于 `organs/conductor-*/ORGAN.md`，不单独注册为 skill。
 > 用户只提出某个单点能力时，直接读对应 `ORGAN.md` 执行，不必走完整 S0–S5；完整开发需求才由 `conductor/SKILL.md` 按器官总线调度。
 
 | 器官 ID | 文档路径 | 单独触发词 | 核心输出 |
@@ -15,6 +15,7 @@
 | `review` | `organs/conductor-review/ORGAN.md` | 评审、代码审查、代码考古、PR 复盘、新人可懂度 | 独立评审 + review gate + 审计结论 |
 | `subagent` | `organs/conductor-subagent/ORGAN.md` | 派子代理、并行任务、批量调研 | 任务 brief + 派发与复核 |
 | `git` | `organs/conductor-git/ORGAN.md` | 提交、发版、release、CHANGELOG、回滚 | 提交纪律 + 发版清单 |
+| `sdd` | `organs/conductor-sdd/ORGAN.md` | SDD、spec-kit、speckit、specify、规范驱动 | `specs/NNN-feature/{spec,plan,tasks}.md` + 追溯链核对 |
 | `sync` | `organs/conductor-sync/ORGAN.md` | 同步、安装、更新 conductor、完整性测试 | 单技能同步 + 三测试 |
 
 ## 减负入口（少读文档）

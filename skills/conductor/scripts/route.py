@@ -13,6 +13,10 @@ planning-core + cost-tiers + organ-registry + scenarios 契约表。
   references/01-routing/organ-registry.md                   器官链
   references/01-routing/scenarios.md                        I/O 契约表
 
+SDD 例外：本表只服务默认（generic）流程。命中 SDD 信号（项目有 .specify/ 或
+用户点名 SDD/spec-kit）时，L2 第 0 步改走 organs/conductor-sdd/ORGAN.md 五阶段，
+不跑本脚本出 generic 路由卡。
+
 退出码：0=出卡成功；2=需澄清（低置信，降级只读，不硬跑改码）；1=参数错误。
 """
 from __future__ import annotations
