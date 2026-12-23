@@ -48,6 +48,14 @@ description: 通用 AI 开发工作流主控 skill：开发/重构/迁移/修bug
 
 L2 改码/交付类任务**读 `references/03-gates/hard-gates.md`**：过程纪律进入执行前过一遍；收尾门禁收尾前逐条过（接线 wiring_gate、verify 覆盖率、review_gate、source_purity、台账 strict、删除核对、文档同步、最小完整变更、收尾汇报三节）。证据口径唯一真相源：wiring_gate > verify > review_gate（措辞仅为辅证），文本证据一律不放行。只读类任务免门禁，结论沉淀进 overview 即可。
 
+## 自升级（conductor 管理自己）
+
+- 版本真相源：项目 `conductor/VERSION`（语义版本，器官/门禁结构性改动必 bump，随 roadmap 轮次记录）；全局是部署副本
+- 检测漂移：`python organs/conductor-sync/scripts/sync-global.py --check`（退出 1 = 全局落后，输出源/全局版本与差异数）
+- 升级流程：漂移 → 跑三测试（organ_contract/effect/script_parity）→ `sync-global.py` 同步 → 汇报版本变化；**禁止跳过测试直接同步**
+- 规则演进走 roadmap 轮次：改源文件 + 测试 + bump VERSION + roadmap 记一条 = 一次自升级，同一提交
+- 用户说"升级/更新 conductor"或会话怀疑行为与文档不符时走上述流程，不静默自改
+
 ## 参考
 
 - 脚本入口总表（preflight/env_probe/verify/review_gate/impact_analysis/commitment_ledger/migration_ledger + 器官分流清单）见 `references/01-routing/skill-matrix.md`；参考文档索引见 `references/05-meta/README.md`。

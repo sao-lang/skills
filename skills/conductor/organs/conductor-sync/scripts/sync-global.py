@@ -85,8 +85,15 @@ def prune_legacy(dry_run: bool) -> int:
     return len(old)
 
 
+def read_version(root: Path) -> str:
+    v = root / "VERSION"
+    return v.read_text(encoding="utf-8").strip() if v.exists() else "未知"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="conductor 单技能包安装/更新到全局目录")
+    ap.add_argument("--check", action="store_true",
+                    help="只检测全局与源的项目版本漂移，不复制/不移动；有漂移退出 1")
     ap.add_argument("--dry-run", action="store_true", help="只列差异，不复制/不移动")
     ap.add_argument("--prune-legacy", action="store_true",
                     help="把旧的全局平级 conductor-* 目录移到 ~/.workbuddy/ 备份（仍可恢复）")
@@ -105,10 +112,24 @@ def main() -> int:
         targets = [(SKILLS_BASE / "conductor", GLOBAL_BASE / "conductor")]
 
     total = stale_total = 0
+    drifted = False
     for src, dst in targets:
+        if args.check:
+            diff = sum(1 for rel in rel_files(src)
+                       if not (dst / rel).exists() or not filecmp.cmp(src / rel, dst / rel, shallow=False))
+            stale_n = sum(1 for rel in rel_files(dst) if not (src / rel).exists())
+            v_src, v_dst = read_version(src), read_version(dst)
+            state = "最新" if diff == 0 and stale_n == 0 and v_src == v_dst else "有漂移"
+            drifted = drifted or state != "最新"
+            print(f"[check] {src.name}: 源 v{v_src} / 全局 v{v_dst} → {state}"
+                  f"（待更新 {diff} 文件，全局多余 {stale_n}）")
+            total += diff
+            stale_total += stale_n
+            continue
         copied, stale = sync_tree(src, dst, args.dry_run)
         total += copied
         stale_total += stale
+        print(f"[sync] {src.name} 当前版本 v{read_version(src)}")
 
     if args.prune_legacy:
         n = prune_legacy(args.dry_run)
@@ -119,6 +140,9 @@ def main() -> int:
             print(f"[sync] 注意：全局仍有 {len(old)} 个旧平级 conductor-* 目录，"
                   "WorkBuddy 会把它们注册为独立 skill；加 --prune-legacy 清理。")
 
+    if args.check:
+        print(f"[check] {'全局落后于源，建议升级（去掉 --check 重新运行即同步）' if drifted else '全局与源一致'}")
+        return 1 if drifted else 0
     if args.dry_run:
         print(f"[sync] dry-run：将同步 {total} 个文件；未实际复制/移动。")
     else:

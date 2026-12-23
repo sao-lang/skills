@@ -400,3 +400,9 @@
 - 记账纪律：只记贵的（文档体积/子代理/大产出），小工具不记；token 为估算值（≈chars/3）只用于相对比较；超预算不阻断交付但必须留账，连续两次同档超预算 = cost-tiers 判据修订信号。
 - 定位：cost-tiers 是事前预算，本器官是事后决算，两者对账。自测生命周期全通过（init/log/report/close）。
 - 接线：SKILL.md L1 映射、organ-registry（14 器官 + S5 行）、INDEX.md、skill-matrix 脚本表。
+
+## 十五、2026-12-23 第十三轮：自升级机制（版本标识 + 漂移检测）
+
+- 新增 `conductor/VERSION`（1.14.0，语义版本 = 器官数基线）；sync-global.py 加 `--check`（只读对比源/全局文件差异 + 版本，漂移退出 1）。
+- SKILL.md 新增「自升级」节：漂移→三测试→同步→汇报版本；结构性改动 bump VERSION + roadmap 记轮次，同提交；禁跳测试直同步、禁静默自改。
+- conductor-sync ORGAN.md 执行节加检测与自升级流程。
