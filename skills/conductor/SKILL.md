@@ -50,11 +50,9 @@ L2 改码/交付类任务**读 `references/03-gates/hard-gates.md`**：过程纪
 
 ## 自升级（conductor 管理自己）
 
-- 版本真相源：项目 `conductor/VERSION`（语义版本，器官/门禁结构性改动必 bump，随 roadmap 轮次记录）；全局是部署副本
-- 检测漂移：`python organs/conductor-sync/scripts/sync-global.py --check`（退出 1 = 全局落后，输出源/全局版本与差异数）
-- 升级流程：漂移 → 跑三测试（organ_contract/effect/script_parity）→ `sync-global.py` 同步 → 汇报版本变化；**禁止跳过测试直接同步**
-- 规则演进走 roadmap 轮次：改源文件 + 测试 + bump VERSION + roadmap 记一条 = 一次自升级，同一提交
-- 用户说"升级/更新 conductor"或会话怀疑行为与文档不符时走上述流程，不静默自改
+- **反思升级（大脑）**：复盘真实会话中 skill 的缺点（规则没执行/执行了没效果/缺能力/规则冗余），改源→测试→合并。五步闭环与反滥用红线见 `organs/conductor-sync/references/reflect-method.md`；触发：用户说反思/复盘 conductor，或单会话同类摩擦 ≥2 次时收尾自动提议。
+- **同步部署（手脚）**：版本真相源 `conductor/VERSION`；`sync-global.py --check` 检测全局漂移（退出 1 = 落后）；升级流程 = 三测试全绿 → 同步 → 汇报版本。结构性改动 bump VERSION + roadmap 记轮次；禁跳测试直同步、禁静默自改。
+- 两者关系：反思决定改什么，部署负责改到位；每次反思升级 = commit + push + VERSION + roadmap + 部署全局，同一提交。
 
 ## 参考
 

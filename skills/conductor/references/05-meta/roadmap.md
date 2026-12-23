@@ -406,3 +406,9 @@
 - 新增 `conductor/VERSION`（1.14.0，语义版本 = 器官数基线）；sync-global.py 加 `--check`（只读对比源/全局文件差异 + 版本，漂移退出 1）。
 - SKILL.md 新增「自升级」节：漂移→三测试→同步→汇报版本；结构性改动 bump VERSION + roadmap 记轮次，同提交；禁跳测试直同步、禁静默自改。
 - conductor-sync ORGAN.md 执行节加检测与自升级流程。
+
+### 2026-12-23 补充（1.14.1）：反思升级方法（skill 自我改进闭环）
+
+- 用户澄清"自升级"= 反思升级：AI 判断 skill 不好的地方→改正→测试→合并。
+- 新增 conductor-sync `references/reflect-method.md`：证据池（learn lessons/用户报缺口/门禁误漏报/降级记录/cost 超支）→ 五步闭环（采集→立清单→改源先文档后脚本→三关测试含翻车场景冒烟重放→合并部署）→ 反滥用红线（一次 ≤5 条、无实例不改、禁夹带重构）。
+- SKILL.md 自升级节重构为"反思（大脑）+ 部署（手脚）"两层；conductor-sync ORGAN 执行节接入。

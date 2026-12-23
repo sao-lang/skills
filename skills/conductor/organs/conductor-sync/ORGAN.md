@@ -26,6 +26,7 @@ description: conductor 的统一安装与完整性内部器官。用户说"同�
 1. **同步**：`python ./scripts/sync-global.py`（默认只同步 `conductor/`；`--prune-legacy` 清理旧平级器官目录；`--all` 同步仓库根全部 skill；`--dry-run` 只列差异）。
 2. **自升级检测**：`python ./scripts/sync-global.py --check`——只读对比源与全局的文件差异 + VERSION，有漂移退出 1 并输出两边版本与差异数；用户说升级/更新 conductor，或会话行为与文档疑似不符时先跑本检测。
 3. **自升级流程**：漂移确认 → 三测试全绿 → `sync-global.py` 同步 → 汇报版本变化。**结构性改动（器官增删/门禁变更）须 bump 项目 `conductor/VERSION` + roadmap 记轮次**，禁止跳过测试直接同步、禁止静默自改。
+4. **反思升级（skill 自我改进）**：复盘真实会话中 skill 的缺点并改正——采集证据池（learn lessons/用户报缺口/门禁误漏报/降级记录/cost 超支）→ 问题清单（根因分类×频率排序）→ 改源（先文档后脚本，附被否决方案）→ 三关测试（回归三测试 + 新增真实案例断言 + 翻车场景冒烟重放）→ 合并（commit+push+bump VERSION+roadmap+部署）。五步闭环与反滥用红线见 `./references/reflect-method.md`；触发：用户点名反思/复盘，或单会话同类摩擦 ≥2 次收尾自动提议。一次 ≤5 条改动，无实例支撑的条目只进候选池。
 2. **验证**：依次跑三测试，全绿才算"已同步且健康"——
    - `python ./scripts/organ_contract_test.py`（接线/契约/自包含）
    - `python ./scripts/organ_effect_test.py`（真实输入→输出冒烟）
