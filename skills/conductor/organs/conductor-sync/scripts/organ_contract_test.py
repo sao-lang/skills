@@ -80,6 +80,10 @@ def check_organs() -> None:
 
     entry = (CONDUCTOR / "SKILL.md").read_text(encoding="utf-8")
     check("conductor 入口挂载器官与门禁", "ORGAN.md" in entry and "hard-gates.md" in entry)
+    # 反思轮 1 案例：2026-12-23 SKILL.md 经八~十三轮回潮至 6566B（11-28 瘦身后 3.9KB），
+    # 根因是入口复写器官文档已有细节；设体积预算防回潮，细节一律下沉为指针。
+    entry_bytes = (CONDUCTOR / "SKILL.md").stat().st_size
+    check("入口 SKILL.md ≤6000B（防规则回潮）", entry_bytes <= 6000, f"{entry_bytes}B")
 
     matrix = (CONDUCTOR / "references/01-routing/skill-matrix.md").read_text(encoding="utf-8")
     deprecated = ["grill-me", "ponytail-review", "caveman-compress", "graphify", "ponytail", "caveman", "metago-code-review-deep"]

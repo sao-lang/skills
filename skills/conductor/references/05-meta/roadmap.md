@@ -418,3 +418,11 @@
 - 调研：SMU /retro 实证（7 项改动仅 2 项有效、18/43 无关套话）、Warp 技能进化范式（最小改动+PR 审查）、Anthropic 四层指标（trigger/trajectory/outcome/economics）、chooseai 三层架构（执行/审批/宪法）、pstack（transcript 验证非自报、hillclimb）。
 - reflect-method.md 升级 v2：+四层指标分类（修法跟层走）、+先写 test 再改 skill、+对照重放（旧版 vs 候选版，从过程记录验证不采信自报）、+分级审批（补漏/笔误自动合并；改判据用户确认；放宽门禁/删机器件/改铁律/品味类逐条拍板）、+候选池落盘（reflect-backlog.md）与效果跟踪（验证期限 3 次同类任务，没减少即回滚）、+反思自身 token 预算（cost_ledger 记账，超 standard 1/3 缩采集）。
 - 新增 reflect-backlog.md 候选池（双盲复核、风格指纹两项观察中）。
+
+## 十六、2026-12-23 第十四轮：反思升级轮 1（reflect-method v2 首轮执行）
+
+- 证据池：.workbuddy/memory 五份日日志（11-24/11-28/12-02/12-23）+ reflect-backlog 候选池 + roadmap 15 轮记录；本仓库无 .conductor 会话 overview（采集落点改用日日志，逐条有出处）；cost_ledger 首次实跑（reflect-r1）。
+- 问题清单 4 条：P1 入口回潮（economics：SKILL.md 11-28 瘦身 3.9KB → 12-23 实测 6566B，自升级节/SDD 探测/证据口径与器官文档重复）；P2 效果跟踪无落点（outcome：v2 要求登记验证期限，roadmap 15 轮 0 条）；P3 learn 回写从未发生（trigger：lessons.md 全缺，证据不足→候选池观察）；P4 cost_ledger 实跑验证通过（无缺陷，不改源）。
+- 改动 3 条（均补漏/去重档，自动合并）：① SKILL.md 去重压缩 6566→5994B（自升级节/SDD 探测/证据口径/scaffold 细节指针化；对照重放确认被删细节在 conductor-sync/conductor-sdd ORGAN.md 可 grep）；② organ_contract_test 新增入口 ≤6000B 防回潮断言（真实案例锚定，改后立即拦截 6265/6069/6021 三次中间态）；③ reflect-backlog 增效果跟踪表（登记 4 条待验证改动）+ learn 观察项。
+- 被否决方案：迁出独立 reference 新文件（增间接层违反简化优先）；给历史轮次回填验证期限（无实例不虚构）；体积检查进 preflight 每次跑（契约测试收尾一次足够）。
+- 三测试 49/49、59/59、18/18。审批人：AI 自动合并档（补漏检查/文档去重），未 push 待用户。
