@@ -4,7 +4,7 @@
 > **15 场景是工作环境**（只声明本环境调用哪些器官）；方法文档与脚本已**从 conductor 拆到各器官目录**，conductor 的 `references/` 只留兼容指针。每个器官自带 `references/` 与需要的 `scripts/`，可独立工作。
 > 本表是"器官总线"：conductor 只按表调用，不在入口重复器官内部步骤。
 
-## 一、器官清单（12 个）
+## 一、器官清单（13 个）
 
 | 内部器官 | 类型 | 职责 | 调用阶段 | 输入 → 输出 | 缺失降级 |
 |---|---|---|---|---|---|
@@ -19,6 +19,7 @@
 | `conductor-git` | 版本动作（手脚） | 任务内提交 + 发版编排 | 条件触发（每任务 GREEN 后提交；用户说发版/上线走 `release_notes.py` + release-checklist） | 任务文件清单 → commit hash + overview 变更行；tag/CHANGELOG/回滚清单 | 沙箱拒绝登记 git 阻塞；非 git 目录交回重路由 |
 | `conductor-subagent` | 派发（外包车间） | 子代理派发（全新上下文执行任务，省主上下文） | **任何适用多代理的场景**（改码 S3、批量调研、多文档产出、并行分析等）按判据条件触发 | 任务 brief → 子代理结果 + 评审/复核结论 | 无子代理能力则主上下文直做并声明；连续返修 ≥2 轮停下问用户 |
 | `conductor-sdd` | 开发主干（骨骼，条件加载） | SDD 规范驱动开发五阶段：specify→clarify→plan→tasks→analyze→implement | L2 开发任务且命中 SDD 信号（项目有 `.specify/` / 用户点名 SDD / 已有 `specs/` 延续） | 功能描述 → `specs/NNN-feature/{spec,plan,tasks}.md` + 追溯链 FR↔T↔FP↔test 核对 | 无 `.specify/` 只建 `specs/`+内嵌模板；无冒烟脚本 FP 环降级为验收场景编号；不命中信号则本器官不加载 |
+| `conductor-simplify` | 精简（修整刀，任务内联） | 每个可闭环链路收口（GREEN）后简化快查，命中才简化 | S3 每任务收口后（改码场景，lite 跳过须声明） | 任务 diff → 快查判据（重复/死码/无用抽象/超长/可读性）→ 简化 commit（refactor: 前缀，≤3 文件≤100 行）+ 重跑链路证据，或"未命中"留痕 | 拿不准/证据非绿 → 回滚并登记 S5 review；禁止改行为、禁止全库扫描 |
 | `conductor-sync` | 安装同步（装机与质检车间） | 只安装/更新 `conductor` 一个 skill 到全局 + 清理旧平级目录 + 完整性三测试 | 用户说同步/安装/更新 skill 时；改完 skill 落全局时 | 项目 conductor/ → 全局单目录复制 + 三测试通过计数 | 列差异交用户确认；测试失败如实报告禁交付 |
 
 ## 二、阶段 → 器官调用（standard/full；lite 按 `../01-routing/cost-tiers.md` 裁剪）
@@ -28,7 +29,7 @@
 | S0 | `conductor-memory` | `conductor-ledger`（有隐含清单） | overview L0 存在、状态文件已忽略 |
 | S1 | `conductor-plan`（语义三问定场景+路径+档位，出完整执行图） | `conductor-impact`（跨模块/full/契约 Delta 含公共契约或接口变更） | 路由声明含场景/路径/档位/省掉 |
 | S2 | `conductor-brainstorm`（澄清 + 规格一体） | 自带 `design-spec-template`/`spec-method`；standard/full 固化 change-contract | 规格未确认不动手；契约未确认不进 S3 |
-| S3 | `conductor-tdd` | 自带编码规则（最小完整改动内联） | 先红后绿、编码规则已读 |
+| S3 | `conductor-tdd` | 自带编码规则（最小完整改动内联）；`conductor-simplify`（每任务收口后快查） | 先红后绿、编码规则已读；简化后证据重跑 |
 | S4 | `conductor-tdd`（证据） | `conductor-impact`、`conductor-ledger` | `verify.py` + `source_purity --strict` |
 | S5 | `conductor-review` | `conductor-ledger`、`conductor-memory` 沉淀（standard/full） | `review_gate.py` 退出 0、台账零未勾销；沉淀留痕 |
 

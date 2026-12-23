@@ -17,7 +17,7 @@ description: 通用 AI 开发工作流主控 skill：开发/重构/迁移/修bug
 
 执行中变复杂可随时升级 L2（补一条声明即可）。**禁止对小任务跑 route.py / overview_path.py / 出执行图**。用户只想要方案讨论时，停在澄清与设计，不自动进改码。
 
-**L1 映射**：拷问/规格→brainstorm · 规划→plan · 报错→debug · 影响面→impact · 台账/技术债→ledger · overview/沉淀→memory · 测试→tdd · 评审/审计→review · 派发→subagent · 提交/发版→git · SDD/spec-kit→sdd · 安装同步→sync。映射歧义才查 `references/organs/INDEX.md`。
+**L1 映射**：拷问/规格→brainstorm · 规划→plan · 报错→debug · 影响面→impact · 台账/技术债→ledger · overview/沉淀→memory · 测试→tdd · 评审/审计→review · 派发→subagent · 提交/发版→git · SDD/spec-kit→sdd · 精简/简化代码→simplify · 安装同步→sync。映射歧义才查 `references/organs/INDEX.md`。
 
 ## L2 编排（仅真工程任务）
 
