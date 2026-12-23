@@ -392,3 +392,11 @@
 - 设计定位：S3 边写边自查（§0.5）与 S5 深审（简化优先必查 7 项）之间的轻量修整——趁 diff 小、上下文热时清赘肉。
 - 核心机制：任务 GREEN 后 ≤2 分钟快查（重复≥3/死码/无用抽象/超长/可读性五判据，未命中 30 秒收口）；防回归=简化前证据在案+简化后重跑 verify/impact 相邻测试/comment_gate+独立 refactor commit 可精确回滚+禁换弱命令假绿；防 token=只读任务 diff、判据清单自查不派子代理不扫全库、收口一行留痕、单次 ≤3 文件 ≤100 行、返工 >1 轮熔断登记 S5。
 - 接线：SKILL.md L1 映射、organ-registry（13 器官+S3 行）、INDEX.md、coding-rules §0.5 第 8 条（任务内修整节奏）。
+
+## 十四、2026-12-23 第十二轮：新增 conductor-cost 器官（第 14 器官）
+
+- 用户需求：计算每次调用 conductor 的成本。
+- 设计：S1 路由出卡即知档位 → `cost_ledger.py init` 建账（默认预算 lite 15k / standard 60k / full 150k tokens，--budget 可覆盖）→ 执行中 log 事件（--doc 按字符数估 token / --subagents 每个 3k / --tool 计数）→ S5 `report` 分阶段账单 + 预算对比（超预算退出 1）+ `close` 出 overview 摘要行。
+- 记账纪律：只记贵的（文档体积/子代理/大产出），小工具不记；token 为估算值（≈chars/3）只用于相对比较；超预算不阻断交付但必须留账，连续两次同档超预算 = cost-tiers 判据修订信号。
+- 定位：cost-tiers 是事前预算，本器官是事后决算，两者对账。自测生命周期全通过（init/log/report/close）。
+- 接线：SKILL.md L1 映射、organ-registry（14 器官 + S5 行）、INDEX.md、skill-matrix 脚本表。
