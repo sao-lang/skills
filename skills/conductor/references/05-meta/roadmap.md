@@ -412,3 +412,9 @@
 - 用户澄清"自升级"= 反思升级：AI 判断 skill 不好的地方→改正→测试→合并。
 - 新增 conductor-sync `references/reflect-method.md`：证据池（learn lessons/用户报缺口/门禁误漏报/降级记录/cost 超支）→ 五步闭环（采集→立清单→改源先文档后脚本→三关测试含翻车场景冒烟重放→合并部署）→ 反滥用红线（一次 ≤5 条、无实例不改、禁夹带重构）。
 - SKILL.md 自升级节重构为"反思（大脑）+ 部署（手脚）"两层；conductor-sync ORGAN 执行节接入。
+
+### 2026-12-23 补充（1.14.1 → v2）：反思升级按调研结论升级
+
+- 调研：SMU /retro 实证（7 项改动仅 2 项有效、18/43 无关套话）、Warp 技能进化范式（最小改动+PR 审查）、Anthropic 四层指标（trigger/trajectory/outcome/economics）、chooseai 三层架构（执行/审批/宪法）、pstack（transcript 验证非自报、hillclimb）。
+- reflect-method.md 升级 v2：+四层指标分类（修法跟层走）、+先写 test 再改 skill、+对照重放（旧版 vs 候选版，从过程记录验证不采信自报）、+分级审批（补漏/笔误自动合并；改判据用户确认；放宽门禁/删机器件/改铁律/品味类逐条拍板）、+候选池落盘（reflect-backlog.md）与效果跟踪（验证期限 3 次同类任务，没减少即回滚）、+反思自身 token 预算（cost_ledger 记账，超 standard 1/3 缩采集）。
+- 新增 reflect-backlog.md 候选池（双盲复核、风格指纹两项观察中）。
